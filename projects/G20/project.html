@@ -1,0 +1,1389 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radiology Care — دليلك لفهم فحوصات الأشعة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f0f5f9;
+  --surface: #ffffff;
+  --surface-2: #e4eef6;
+  --fg: #0f2537;
+  --muted: #4a6478;
+  --line: #c7d9e8;
+  --accent: #135d96;
+  --accent-hover: #0d4570;
+  --accent-fg: #ffffff;
+  --accent-soft: #d6e8f7;
+  --ok: #1b7348;
+  --ok-bg: #dcf1e6;
+  --note: #135d96;
+  --note-bg: #dfedf7;
+  --attn: #9e5f06;
+  --attn-bg: #fcf0d8;
+  --crit: #b52f26;
+  --crit-bg: #fce6e4;
+  --shadow-sm: 0 2px 8px rgba(15, 37, 55, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 37, 55, 0.09);
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b131b;
+    --surface: #121e2b;
+    --surface-2: #19293a;
+    --fg: #e5eff7;
+    --muted: #8fa6b8;
+    --line: #24384c;
+    --accent: #4ca3e8;
+    --accent-hover: #6ab5f0;
+    --accent-fg: #061523;
+    --accent-soft: #152e45;
+    --ok: #5ec990;
+    --ok-bg: #143021;
+    --note: #6eb0e0;
+    --note-bg: #152938;
+    --attn: #ebae4e;
+    --attn-bg: #382910;
+    --crit: #ff7b6e;
+    --crit-bg: #3b1c1a;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b131b;
+  --surface: #121e2b;
+  --surface-2: #19293a;
+  --fg: #e5eff7;
+  --muted: #8fa6b8;
+  --line: #24384c;
+  --accent: #4ca3e8;
+  --accent-hover: #6ab5f0;
+  --accent-fg: #061523;
+  --accent-soft: #152e45;
+  --ok: #5ec990;
+  --ok-bg: #143021;
+  --note: #6eb0e0;
+  --note-bg: #152938;
+  --attn: #ebae4e;
+  --attn-bg: #382910;
+  --crit: #ff7b6e;
+  --crit-bg: #3b1c1a;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 56px;
+}
+button, textarea, input, select { font: inherit; color: inherit; }
+button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible, .mark:focus-visible, .finding:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+.app { max-width: 1220px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+/* Share Strip */
+.share-bar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.share-title {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.share-btn {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .15s;
+}
+.share-btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.share-btn.wa:hover { background: #dcfce7; color: #166534; border-color: #22c55e; }
+.share-btn.tg:hover { background: #e0f2fe; color: #0369a1; border-color: #0ea5e9; }
+
+/* Hero Banner */
+.hero {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0b3454 0%, #135d96 55%, #1c7bc4 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  min-height: 225px;
+}
+.hero-content {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  z-index: 2;
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.16);
+  backdrop-filter: blur(6px);
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: .84rem;
+  font-weight: 700;
+}
+.theme-btn {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: #fff;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+.theme-btn:hover { background: rgba(255,255,255,0.28); }
+.hero h1 { margin: 0; font-size: 1.9rem; line-height: 1.25; font-weight: 700; }
+.hero p { margin: 0; color: rgba(255,255,255,0.92); font-size: 1rem; max-width: 58ch; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.hero-pill {
+  background: rgba(0,0,0,0.22);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: .8rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-visual {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+  display: block;
+}
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, transparent 55%, #135d96 100%);
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+  background: var(--surface);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+.tab-btn {
+  flex: 1;
+  min-width: 150px;
+  border: 0;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: .94rem;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all .2s;
+}
+.tab-btn:hover { color: var(--fg); background: var(--surface-2); }
+.tab-btn.active { background: var(--accent); color: var(--accent-fg); }
+
+.notice {
+  background: var(--surface-2);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: .88rem;
+  color: var(--muted);
+}
+.notice b { color: var(--fg); font-weight: 600; }
+
+/* Main Analyzer Layout */
+.layout { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow-sm); }
+.panel h2 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 700; }
+.label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.label-row h2 { margin: 0; }
+
+.samples { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 13px; cursor: pointer; font-size: .84rem; transition: all .15s; }
+.chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.samples-label { font-size: .82rem; color: var(--muted); width: 100%; font-weight: 500; }
+
+textarea#report {
+  width: 100%; min-height: 240px; resize: vertical; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; font-family: var(--font-body); font-size: .92rem; line-height: 1.8;
+}
+#hl { min-height: 240px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-family: var(--font-body); font-size: .92rem; line-height: 1.9; white-space: pre-wrap; background: var(--surface); overflow-wrap: anywhere; }
+.mark { border-radius: 4px; padding: 1px 5px; cursor: pointer; transition: outline .15s; }
+.mark.l-normal { background: var(--ok-bg); }
+.mark.l-note { background: var(--note-bg); }
+.mark.l-attention { background: var(--attn-bg); }
+.mark.on { outline: 2px solid var(--accent); font-weight: 600; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { padding: 5px 12px; font-size: .85rem; cursor: pointer; background: var(--surface); }
+.seg input:checked + label { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+.seg label + input + label, .seg input + label + input + label { border-inline-start: 1px solid var(--line); }
+
+.btn { border: 1px solid var(--line); background: var(--surface-2); border-radius: 8px; padding: 8px 18px; cursor: pointer; font-weight: 600; font-size: .94rem; transition: all .15s; }
+.btn:hover { border-color: var(--accent); }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.small { padding: 4px 12px; font-size: .82rem; font-weight: 600; }
+.link { background: none; border: 0; color: var(--accent); cursor: pointer; font-size: .85rem; text-decoration: underline; padding: 0; }
+
+/* Results & Score Gauges */
+.result { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.result.stale .body { opacity: .52; }
+.stale-note { background: var(--attn-bg); color: var(--attn); border-radius: 8px; padding: 8px 14px; font-size: .88rem; font-weight: 600; }
+.example-tag { font-size: .8rem; color: var(--muted); }
+
+.overall-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+.overall-text { display: flex; flex-direction: column; gap: 8px; }
+.badge { align-self: start; padding: 3px 14px; border-radius: 999px; font-weight: 700; font-size: .84rem; }
+.b-normal { background: var(--ok-bg); color: var(--ok); }
+.b-minor { background: var(--note-bg); color: var(--note); }
+.b-follow_up { background: var(--attn-bg); color: var(--attn); }
+.b-urgent { background: var(--crit-bg); color: var(--crit); }
+.headline { margin: 0; font-size: 1.32rem; line-height: 1.45; font-weight: 700; }
+.summary { margin: 0; color: var(--fg); max-width: 64ch; font-size: .96rem; }
+.study { color: var(--muted); font-size: .85rem; }
+
+.score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-width: 124px;
+  text-align: center;
+}
+.score-ring {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  background: conic-gradient(var(--accent) calc(var(--pct, 85) * 1%), var(--line) 0);
+  position: relative;
+}
+.score-ring::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.score-ring span { position: relative; z-index: 1; }
+.score-label { font-size: .78rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+/* Pillar Bars */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.pillar { background: var(--surface-2); padding: 10px 12px; border-radius: 8px; }
+.pillar-head { display: flex; justify-content: space-between; font-size: .82rem; font-weight: 600; margin-bottom: 6px; }
+.pillar-bar { height: 7px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.pillar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width .4s ease; }
+
+.sec h3 { margin: 0 0 10px; font-size: .95rem; color: var(--accent); font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.findings { list-style: none; margin: 0; padding: 0; }
+.finding { display: grid; grid-template-columns: 7.8em minmax(0, 1fr); gap: 6px 14px; padding: 14px 8px; border-top: 1px solid var(--line); border-radius: 8px; transition: background .15s; }
+.finding:first-child { border-top: 0; padding-top: 4px; }
+.finding.on { background: var(--accent-soft); }
+.f-level { align-self: start; text-align: center; padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+.f-normal { background: var(--ok-bg); color: var(--ok); }
+.f-note { background: var(--note-bg); color: var(--note); }
+.f-attention { background: var(--attn-bg); color: var(--attn); }
+.f-body { min-width: 0; }
+.quote { font-size: .83rem; color: var(--muted); margin: 0 0 4px; overflow-wrap: anywhere; text-align: start; background: var(--surface-2); display: inline-block; padding: 2px 9px; border-radius: 5px; }
+.plain { margin: 0; font-weight: 700; }
+.meaning { margin: 4px 0 0; color: var(--muted); font-size: .94rem; }
+
+.gloss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin: 0; }
+.gloss div { background: var(--surface-2); padding: 10px 12px; border-radius: 8px; }
+.gloss dt { font-size: .92rem; color: var(--accent); font-weight: 700; }
+.gloss dd { margin: 3px 0 0; font-size: .9rem; color: var(--fg); }
+.qs, .steps { margin: 0; padding-inline-start: 1.3em; }
+.qs li, .steps li { margin-bottom: 6px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.row h3 { margin: 0; }
+
+/* Knowledge Hub & Visual Guides (Tab 2 - Radiology Types) */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+.guide-img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+.guide-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.guide-tag {
+  align-self: start;
+  font-size: .78rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.guide-card h3 { margin: 0; font-size: 1.15rem; }
+.guide-card p { margin: 0; font-size: .92rem; color: var(--muted); }
+.guide-list { margin: 4px 0 0; padding-inline-start: 1.2em; font-size: .9rem; }
+.guide-list li { margin-bottom: 5px; }
+
+/* App Features Diagram */
+.plate-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.plate-svg-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.plate-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.legend-item { background: var(--surface-2); padding: 12px; border-radius: 10px; border-inline-start: 4px solid var(--c, var(--accent)); }
+.legend-item strong { display: block; font-size: .95rem; margin-bottom: 2px; }
+.legend-item span { font-size: .86rem; color: var(--muted); }
+
+/* Interactive Prep Checklist & FAQ (Tab 3) */
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: .86rem; font-weight: 600; color: var(--muted); }
+.field select {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: .95rem;
+}
+.checklist-box {
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 12px;
+}
+.chk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.chk-item:last-child { border-bottom: 0; }
+.chk-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  accent-color: var(--accent);
+}
+.chk-item.done span { text-decoration: line-through; opacity: .65; }
+
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: var(--surface-2);
+}
+.faq-item summary {
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--accent);
+}
+.faq-item p {
+  margin: 8px 0 0;
+  font-size: .92rem;
+  color: var(--fg);
+}
+
+/* Progress & Chat */
+.progress { display: flex; flex-direction: column; gap: 12px; padding: 8px 0; }
+.progress p { margin: 0; font-weight: 600; }
+.skel { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--surface-2), var(--line), var(--surface-2)); background-size: 200% 100%; animation: sh 1.4s linear infinite; }
+@keyframes sh { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.bubbles { display: flex; flex-direction: column; gap: 8px; }
+.bub { padding: 9px 14px; border-radius: 10px; max-width: 92%; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .94rem; }
+.bub.me { align-self: flex-start; background: var(--accent-soft); }
+.bub.ai { align-self: flex-end; background: var(--surface-2); }
+.ask { display: flex; gap: 8px; }
+.ask input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--surface); }
+.msg { color: var(--crit); font-size: .9rem; margin: 6px 0 0; }
+
+#toast { position: fixed; inset-inline: 0; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; pointer-events: none; z-index: 20; }
+#toast span { background: var(--fg); color: var(--bg); padding: 8px 18px; border-radius: 8px; font-size: .9rem; font-weight: 600; opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+#toast.show span { opacity: 1; transform: none; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { height: 150px; }
+  .hero-visual::after { background: linear-gradient(to bottom, transparent 40%, #135d96 100%); }
+  .layout, .guide-grid, .calc-grid { grid-template-columns: minmax(0, 1fr); }
+  .plate-section { grid-template-columns: 1fr; text-align: center; }
+  .plate-legend { text-align: start; }
+}
+@media (max-width: 600px) {
+  .hero-content { padding: 20px; }
+  .hero h1 { font-size: 1.45rem; }
+  .overall-grid { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr; }
+  .gloss, .plate-legend { grid-template-columns: minmax(0, 1fr); }
+  .finding { grid-template-columns: minmax(0, 1fr); }
+  .f-level { justify-self: start; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel { animation: none; }
+  #toast span { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app" dir="rtl" lang="ar">
+  <!-- Quick Share Bar -->
+  <div class="share-bar" role="region" aria-label="أدوات المشاركة">
+    <span class="share-title">🔗 مشاركة دليل فحوصات الأشعة والملخص:</span>
+    <div class="share-actions">
+      <button class="share-btn" id="share-native-btn" type="button">📤 مشاركة سريعة</button>
+      <a class="share-btn wa" id="share-wa-link" href="#" target="_blank" rel="noopener noreferrer">💬 واتساب</a>
+      <a class="share-btn tg" id="share-tg-link" href="#" target="_blank" rel="noopener noreferrer">✈️ تيليجرام</a>
+      <button class="share-btn" id="copy-summary-btn" type="button">📋 نسخ نص الفيديو بالكامل</button>
+      <button class="share-btn" id="download-summary-btn" type="button">⬇️ حفظ النص (.txt)</button>
+    </div>
+  </div>
+
+  <!-- Hero Section with Visual Banner -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-top">
+        <span class="brand-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+          تطبيق Radiology Care
+        </span>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر">🌓 المظهر</button>
+      </div>
+      <h1>دليلك لفهم فحوصات الأشعة</h1>
+      <p>عشان تكون مستعد ومطّمن.. كل اللي محتاج تعرفه عن أنواع الأشعة المختلفة، تعليمات التحضير قبل الفحص، وخطوات الإجراء خطوة بخطوة.</p>
+      <div class="hero-pills">
+        <span class="hero-pill">🩻 أنواع الأشعة</span>
+        <span class="hero-pill">📋 تعليمات قبل الفحص</span>
+        <span class="hero-pill">🩺 خطوات إجراء الفحص</span>
+        <span class="hero-pill">💙 لأن صحتك تهمنا</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80" alt="جهاز تصوير طبي حديث في قسم الأشعة بالمستشفى" loading="lazy">
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs" role="tablist" aria-label="أقسام التطبيق">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="analyzer">🎬 نص الفيديو ومساعد التحضير</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="guides">🩻 أنواع الأشعة وأقسام التطبيق</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="calculators">✅ قائمة الاستعداد والأسئلة الشائعة</button>
+  </nav>
+
+  <div class="notice" role="note">
+    <span><b>للتوعية الصحية وإرشاد المرضى فقط.</b> التعليمات الواردة في تطبيق <b>Radiology Care</b> تساعدك على الاستعداد السليم للفحص، ويُرجى دائماً إبلاغ الطبيب أو فني الأشعة في حال وجود حمل، حساسية من الصبغة، أو أجهزة معدنية مزروعة.</span>
+  </div>
+
+  <!-- TAB 1: Interactive Routine/Script Analyzer -->
+  <main id="tab-analyzer" class="tab-panel">
+    <div class="layout">
+      <section class="panel" aria-labelledby="in-h">
+        <div class="label-row">
+          <h2 id="in-h">النص الكامل للفيديو أو استفسارك</h2>
+          <button class="link" id="edit-btn" type="button" hidden>عدّل النص</button>
+        </div>
+        <div class="samples" id="samples">
+          <span class="samples-label">اختر نص الفيديو الأصلي أو حالة فحص للتجربة:</span>
+        </div>
+        <textarea id="report" aria-label="نص الفيديو أو تفاصيل فحص الأشعة المطلوب" spellcheck="false" dir="auto" placeholder="اكتب نوع الأشعة المطلوبة منك أو الأعراض أو استفسارك عن التحضير للفحص..."></textarea>
+        <div id="hl" hidden dir="auto" aria-label="النص مع تمييز النقاط الأساسية"></div>
+        <div class="controls">
+          <div class="seg" role="radiogroup" aria-label="أسلوب الشرح">
+            <input type="radio" name="lang" id="lg-eg" value="eg" checked><label for="lg-eg">مصري</label>
+            <input type="radio" name="lang" id="lg-ar" value="msa"><label for="lg-ar">فصحى مبسطة</label>
+            <input type="radio" name="lang" id="lg-en" value="en"><label for="lg-en">English</label>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="stop-btn" type="button" hidden>إيقاف</button>
+            <button class="btn primary" id="go-btn" type="button">اشرح لي الاستعداد</button>
+          </div>
+        </div>
+        <p class="msg" id="err" role="alert" hidden></p>
+      </section>
+
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <!-- TAB 2: App Sections & Radiology Types -->
+  <section id="tab-guides" class="tab-panel" hidden style="display:flex;flex-direction:column;gap:20px">
+    <div class="plate-section">
+      <div class="plate-svg-wrap">
+        <svg width="230" height="230" viewBox="0 0 240 240" role="img" aria-label="الأقسام الأربعة لتطبيق Radiology Care">
+          <circle cx="120" cy="120" r="110" fill="var(--surface-2)" stroke="var(--line)" stroke-width="3"/>
+          <path d="M120,120 L120,16 A104,104 0 0,0 16,120 Z" fill="#135d96" opacity="0.9"/>
+          <path d="M120,120 L224,120 A104,104 0 0,0 120,16 Z" fill="#1e825a" opacity="0.9"/>
+          <path d="M120,120 L16,120 A104,104 0 0,0 120,224 Z" fill="#d97724" opacity="0.9"/>
+          <path d="M120,120 L120,224 A104,104 0 0,0 224,120 Z" fill="#3a86ff" opacity="0.9"/>
+          <line x1="120" y1="16" x2="120" y2="224" stroke="#fff" stroke-width="3"/>
+          <line x1="16" y1="120" x2="224" y2="120" stroke="#fff" stroke-width="3"/>
+          <text x="72" y="82" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">أنواع الأشعة</text>
+          <text x="168" y="82" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">تعليمات قبل الفحص</text>
+          <text x="72" y="165" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">خطوات الإجراء</text>
+          <text x="168" y="165" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">نصائح وإرشادات</text>
+        </svg>
+        <span style="font-size:.82rem;color:var(--muted);font-weight:600">هيكل أقسام تطبيق Radiology Care</span>
+      </div>
+      <div>
+        <h2 style="margin:0 0 8px">ماذا يقدم لك تطبيق Radiology Care؟</h2>
+        <p style="margin:0 0 14px;color:var(--muted);font-size:.95rem">كما ظهر في الفيديو التعريفي، صُمم التطبيق ليكون رفيق المريض داخل قسم الأشعة عبر 4 أقسام رئيسية تضمن لك تجربة مريحة وآمنة:</p>
+        <div class="plate-legend">
+          <div class="legend-item" style="--c:#135d96">
+            <strong>1. أنواع الأشعة</strong>
+            <span>شرح مبسط لكل نوع فحص (الأشعة السينية، المقطعية، الرنين، السونار) واستخداماته الطبية.</span>
+          </div>
+          <div class="legend-item" style="--c:#1e825a">
+            <strong>2. تعليمات قبل الفحص</strong>
+            <span>تفاصيل الصيام، شرب الماء، الملابس المناسبة، وإرشادات ما قبل دخول غرفة الفحص.</span>
+          </div>
+          <div class="legend-item" style="--c:#d97724">
+            <strong>3. خطوات إجراء الفحص</strong>
+            <span>توضيح لما سيحدث داخل الغرفة خطوة بخطوة ومدة الفحص لتقليل التوتر والقلق.</span>
+          </div>
+          <div class="legend-item" style="--c:#3a86ff">
+            <strong>4. نصائح وإرشادات للمرضى</strong>
+            <span>نصائح عامة بعد الأشعة وإجابات واضحة لأهم الأسئلة الشائعة التي تشغل بالك.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-grid">
+      <article class="guide-card">
+        <img class="guide-img" src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=700&q=80" alt="جهاز الأشعة السينية X-Ray" loading="lazy">
+        <div class="guide-body">
+          <span class="guide-tag">X-Ray | الأشعة السينية</span>
+          <h3>الأشعة السينية العادية</h3>
+          <p>تُستخدم لتصوير العظام والصدر والأسنان بسرعة فائقة وكمية إشعاع منخفضة جداً.</p>
+          <ul class="guide-list">
+            <li><b>المدة:</b> لا تستغرق أكثر من 5 إلى 10 دقائق.</li>
+            <li><b>التحضير:</b> لا تتطلب صياماً؛ فقط إزالة الإكسسوارات المعدنية في منطقة الفحص.</li>
+            <li><b>أثناء الفحص:</b> قد يُطلب منك كتم النفس لثوانٍ معدودة لضمان وضوح الصورة.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="guide-card">
+        <img class="guide-img" src="https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?auto=format&fit=crop&w=700&q=80" alt="جهاز الأشعة المقطعية والرنين المغناطيسي" loading="lazy">
+        <div class="guide-body">
+          <span class="guide-tag">CT & MRI | المقطعية والرنين</span>
+          <h3>الأشعة المقطعية والرنين المغناطيسي</h3>
+          <p>توفر صوراً مقطعية عالية الدقة للأنسجة الرخوة، الأعضاء الداخلية، الدماغ، والمفاصل.</p>
+          <ul class="guide-list">
+            <li><b>الفرق الأساسي:</b> المقطعية (CT) تستخدم الأشعة السينية؛ الرنين (MRI) يعتمد على المجال المغناطيسي.</li>
+            <li><b>التحضير:</b> قد تتطلب صيام 4-6 ساعات في حال استخدام صبغة، مع إجراء تحليل وظائف كلى.</li>
+            <li><b>أمان الرنين:</b> يُمنع دخول أي معادن أو بطاقات بنكية لغرفة الرنين المغناطيسي.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="guide-card">
+        <img class="guide-img" src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=80" alt="فحص الموجات فوق الصوتية السونار" loading="lazy">
+        <div class="guide-body">
+          <span class="guide-tag">Ultrasound | السونار</span>
+          <h3>الموجات فوق الصوتية (السونار)</h3>
+          <p>فحص آمن تماماً يعتمد على الموجات الصوتية دون أي إشعاع، ومناسب للحوامل والأطفال.</p>
+          <ul class="guide-list">
+            <li><b>سونار البطن:</b> يتطلب غالباً صيام 6 ساعات لتقليل الغازات وضمان وضوح المرارة والكبد.</li>
+            <li><b>سونار الحوض:</b> يتطلب شرب كمية كافية من الماء وعدم التبول قبل الفحص لامتلاء المثانة.</li>
+            <li><b>الإجراء:</b> يُوضع جل طبي دافئ على الجلد لتسهيل حركة المجسّ ووضوح الصورة.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TAB 3: Interactive Checklist & FAQs -->
+  <section id="tab-calculators" class="tab-panel" hidden>
+    <div class="calc-grid">
+      <div class="panel">
+        <h2>✅ قائمة الاستعداد التفاعلية قبل الفحص</h2>
+        <p style="font-size:.9rem;color:var(--muted);margin-top:0">اختر نوع الفحص المطلوب منك لتظهر لك قائمة التعليمات التي يجب مراجعتها قبل التوجه لمركز الأشعة:</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="exam-select">اختر نوع فحص الأشعة</label>
+            <select id="exam-select">
+              <option value="xray">أشعة سينية عادية (X-Ray)</option>
+              <option value="ct_contrast" selected>أشعة مقطعية بالصبغة (CT with Contrast)</option>
+              <option value="mri">رنين مغناطيسي (MRI)</option>
+              <option value="us_abdomen">سونار على البطن والحوض (Ultrasound)</option>
+            </select>
+          </div>
+        </div>
+        <div class="checklist-box" id="prep-list"></div>
+      </div>
+
+      <div class="panel">
+        <h2>❓ الأسئلة الشائعة ونصائح بعد الأشعة</h2>
+        <p style="font-size:.9rem;color:var(--muted);margin-top:0">أبرز الأسئلة التي طرحها الفيديو وإجاباتها المبسطة:</p>
+        
+        <details class="faq-item" open>
+          <summary>هل فحص الأشعة مؤلم؟</summary>
+          <p>فحوصات الأشعة نفسها غير مؤلمة تماماً. قد تشعر فقط بوخزة بسيطة إذا تطلّب الفحص تركيب كانيولا لحقن الصبغة الوريدية، أو برودة خفيفة من جل السونار.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>ماذا أفعل بعد الانتهاء من فحص أشعة بالصبغة؟</summary>
+          <p>يُنصح بشرب كميات وفيرة من الماء على مدار اليوم بعد الفحص لمساعدة الكلى على التخلص من مادة الصبغة بسرعة وأمان، والعودة لنظامك الغذائي المعتاد ما لم يوصِ الطبيب بغير ذلك.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>ماذا لو كنت أشعر بالخوف من الأماكن المغلقة في الرنين المغناطيسي؟</summary>
+          <p>أخبر فني الأشعة قبل الفحص؛ يتوفر داخل الجهاز زر نداء للتواصل المستمر معك، كما تتوفر في بعض المراكز أجهزة رنين مغناطيسي مفتوحة أو سماعات لتقليل صوت الجهاز.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>ما الأوراق التي يجب إحضارها يوم الفحص؟</summary>
+          <p>أحضر طلب الفحص المكتوب من الطبيب المعالج، أي فحوصات أو أشعة سابقة للمقارنة، ونتائج تحاليل وظائف الكلى (الكرياتينين) إذا كان الفحص يتضمن صبغة.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" role="status" aria-live="polite"><span></span></div>
+
+<script>
+(function () {
+  var VIDEO_SCRIPT_FULL = [
+    "المريض: أنا عندي فحص أشعة ومش عارف أستعد له إزاي، ولا أعرف إيه اللي هيحصل أثناء الفحص.",
+    "الطبيبة: أهلاً بحضرتك، ما تقلقش.. إحنا هنا عشان نساعدك تعرف كل حاجة عن فحص الأشعة.",
+    "المريض: طب أعرف إزاي أستعد للفحص؟",
+    "الطبيبة: من خلال تطبيق Radiology Care، هتتعرف على أنواع الأشعة المختلفة واستخدام كل نوع، وإزاي تستعد للفحص.",
+    "التعليق الصوتي: ومن خلال التطبيق هتقدر تعرف تعليمات الفحص، وتفهم خطواته، وتلاقي إجابات لأهم الأسئلة اللي بتشغلك.",
+    "الأقسام الظاهرة في التطبيق: أنواع الأشعة • تعليمات قبل الفحص • خطوات إجراء الفحص • نصائح وإرشادات للمرضى • نصائح عامة بعد الأشعة • أسئلة شائعة.",
+    "الختام: Radiology Care — دليلك لفهم فحوصات الأشعة، عشان تكون مستعد ومطّمن. لأن صحتك تهمنا."
+  ].join("\n\n");
+
+  var SAMPLES = [
+    {
+      key: "video_script",
+      name: "نص الفيديو الكامل",
+      text: VIDEO_SCRIPT_FULL
+    },
+    {
+      key: "ct_prep",
+      name: "أشعة مقطعية بالصبغة",
+      text: "الطبيب طلب مني أشعة مقطعية بالصبغة على البطن بكرة الصبح، وعايز أعرف أستعد إزاي وإيه التحاليل المطلوبة وإيه اللي هيحصل جوه غرفة الأشعة."
+    },
+    {
+      key: "mri_prep",
+      name: "رنين مغناطيسي",
+      text: "عندي فحص رنين مغناطيسي على الركبة ومش عارف ألبس إيه أو أشيل إيه قبل ما أدخل الجهاز، وهل الفحص بياخد وقت طويل؟"
+    },
+    {
+      key: "us_prep",
+      name: "سونار بطن وحوض",
+      text: "مطلوب مني سونار على البطن والحوض، ومش عارف أصوم كام ساعة أو أشرب مية قد إيه قبل الميعاد."
+    }
+  ];
+
+  var EXAMPLE = {
+    isReport: true,
+    studyType: "تفريغ وتحليل محتوى الفيديو التوعوي (Radiology Care)",
+    overall: "normal",
+    score: 100,
+    pillars: { nutrition: 100, activity: 100, recovery: 100 },
+    headline: "تطبيق Radiology Care يقدّم دليلاً متكاملاً يطمئن المريض قبل وأثناء وبعد فحص الأشعة.",
+    summary: "يدور الفيديو حول مريض يشعر بالقلق والحيرة قبل إجراء فحص الأشعة، فتوجّهه الطبيبة لاستخدام تطبيق Radiology Care الذي يجمع أنواع الأشعة، تعليمات التحضير المسبقة، خطوات الفحص داخل الغرفة، وإجابات الأسئلة الشائعة في مكان واحد.",
+    findings: [
+      {
+        quote: "أنا عندي فحص أشعة ومش عارف أستعد له إزاي، ولا أعرف إيه اللي هيحصل أثناء الفحص.",
+        plain: "مشكلة المريض الأساسية: القلق ونقص المعلومات قبل الفحص.",
+        meaning: "أغلب توتر المرضى في قسم الأشعة ينتج عن عدم معرفة خطوات الفحص أو شروط التحضير مثل الصيام وشرب الماء.",
+        level: "attention"
+      },
+      {
+        quote: "من خلال تطبيق Radiology Care، هتتعرف على أنواع الأشعة المختلفة واستخدام كل نوع",
+        plain: "القسم الأول: التعريف بأنواع الأشعة (X-Ray / MRI / CT).",
+        meaning: "يساعد المريض على فهم طبيعة الجهاز الذي سيفحصه والهدف الطبي من كل نوع أشعة.",
+        level: "normal"
+      },
+      {
+        quote: "ومن خلال التطبيق هتقدر تعرف تعليمات الفحص، وتفهم خطواته",
+        plain: "القسم الثاني والثالث: تعليمات ما قبل الفحص وخطوات الإجراء.",
+        meaning: "يضمن التزام المريض بالتعليمات الصحيحة (مثل الصيام أو إزالة المعادن) وعدم تأجيل الفحص.",
+        level: "normal"
+      },
+      {
+        quote: "وتلاقي إجابات لأهم الأسئلة اللي بتشغلك.",
+        plain: "القسم الرابع: نصائح بعد الأشعة والأسئلة الشائعة.",
+        meaning: "يوفر إرشادات الرعاية بعد الخروج من غرفة الأشعة (مثل شرب الماء بعد الصبغة) ويعزز شعور المريض بالأمان.",
+        level: "note"
+      }
+    ],
+    glossary: [
+      { term: "X-Ray (الأشعة السينية)", plain: "فحص سريع لتصوير العظام والصدر باستخدام جرعة إشعاعية بسيطة." },
+      { term: "CT Scan (الأشعة المقطعية)", plain: "تصوير مقطعي تفصيلي للأعضاء الداخلية والأوعية الدموية، وقد يُجرى بصبغة أو بدون." },
+      { term: "MRI (الرنين المغناطيسي)", plain: "تصوير دقيق للأنسجة والمفاصل والدماغ بالمجال المغناطيسي دون إشعاع، ويتطلب خلو الجسم من المعادن." },
+      { term: "Ultrasound (الموجات فوق الصوتية)", plain: "فحص آمن تماماً بالموجات الصوتية للبطن والحوض والحوامل دون أي إشعاع." }
+    ],
+    questions: [
+      "هل الفحص المطلوب مني يحتاج صياماً أم شرب كمية معينة من الماء؟",
+      "هل يتطلب الفحص حقن صبغة وريدية وإجراء تحليل وظائف كلى مسبق؟",
+      "ما الملابس المناسبة التي يُفضل ارتداؤها يوم الفحص لتجنب وجود أزرار أو سحّابات معدنية؟",
+      "ما التعليمات الواجب اتباعها بعد الانتهاء من الفحص مباشرة؟"
+    ],
+    nextSteps: [
+      "تصفح تبويب «أنواع الأشعة وأقسام التطبيق» بالأعلى لمعرفة تفاصيل كل جهاز.",
+      "استخدم «قائمة الاستعداد التفاعلية» لتحديد نوع فحصك ومراجعة خطوات التحضير خطوة بخطوة.",
+      "انسخ نص الفيديو أو احفظه كملف نصي (.txt) من شريط المشاركة في أعلى الصفحة."
+    ]
+  };
+
+  var PREP_DATA = {
+    xray: [
+      "لا يتطلب الفحص صياماً عن الطعام أو الشراب في معظم الحالات.",
+      "ارتدِ ملابس فضفاضة مريحة خالية من الأزرار أو السحّابات المعدنية.",
+      "اخلع النظارة، الساعة، والمجوهرات في المنطقة المراد تصويرها.",
+      "أبلغي فني الأشعة فوراً إذا كنتِ حاملاً أو هناك احتمال لوجود حمل."
+    ],
+    ct_contrast: [
+      "الصيام عن الطعام لمدة 4 إلى 6 ساعات قبل موعد الفحص (يُسمح بشرب الماء).",
+      "إحضار تحليل وظائف كلى حديث (Creatinine) للتأكد من أمان حقن الصبغة.",
+      "إبلاغ الطبيب مسبقاً في حال وجود حساسية من الصبغة أو الأدوية أو مرض السكري.",
+      "شرب كميات كافية من الماء بعد الانتهاء من الفحص للمساعدة في طرد الصبغة."
+    ],
+    mri: [
+      "التأكد من خلو الجسم من أي معادن أو أجهزة مزروعة (منظم ضربات القلب، شرائح معدنية، أو قوقعة أذن).",
+      "ترك الهاتف المحمول، البطاقات البنكية، العملات المعدنية، والساعة خارج غرفة الفحص تماماً.",
+      "إبلاغ الفني في حال الشعور بالقلق من الأماكن المغلقة لتهيئة سبل الراحة أثناء الفحص.",
+      "الالتزام بالثبات التام أثناء التصوير لضمان وضوح الصور وعدم الحاجة لإعادتها."
+    ],
+    us_abdomen: [
+      "لسونار البطن (الكبد والمرارة): الصيام عن الطعام لمدة 6 ساعات قبل الفحص لتقليل الغازات.",
+      "لسونار الحوض والمسالك: شرب 4 إلى 6 أكواب من الماء قبل الفحص بساعة وعدم التبول لامتلاء المثانة.",
+      "إحضار أي تقارير أو أشعة سابقة للمقارنة.",
+      "ارتداء ملابس يسهل كشف منطقة البطن أو الحوض من خلالها بسهولة."
+    ]
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var taEl = $("report"), hlEl = $("hl"), resEl = $("result");
+  var state = { analyzedText: SAMPLES[0].text, current: EXAMPLE, isExample: true, turns: [], busy: false, ctl: null, chatCtl: null };
+
+  function h(tag, props, kids) {
+    var e = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      var v = props[k];
+      if (k === "class") e.className = v;
+      else if (k === "text") e.textContent = v;
+      else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    });
+    (kids || []).forEach(function (c) {
+      if (c == null || c === false) return;
+      e.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return e;
+  }
+
+  function toast(msg) {
+    var t = $("toast");
+    t.firstElementChild.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
+  function copyText(text, label) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? (label || "اتنسخ بنجاح") : "ظلّل النص وانسخه يدويًا");
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { toast(label || "اتنسخ بنجاح"); }, fallback);
+    } catch (e) { fallback(); }
+  }
+
+  function buildShareText() {
+    return "🩻 تطبيق Radiology Care — دليلك لفهم فحوصات الأشعة\n\n" + VIDEO_SCRIPT_FULL;
+  }
+
+  function updateShareLinks() {
+    var txt = encodeURIComponent(buildShareText());
+    var wa = $("share-wa-link");
+    var tg = $("share-tg-link");
+    if (wa) wa.href = "https://wa.me/?text=" + txt;
+    if (tg) tg.href = "https://t.me/share/url?url=&text=" + txt;
+  }
+
+  function showErr(msg) { var e = $("err"); e.textContent = msg || ""; e.hidden = !msg; }
+
+  function copyFor(code) {
+    var m = {
+      not_granted: "الصفحة مش مسموح لها تستخدم الذكاء الاصطناعي حالياً. اسمح بكده وجرّب تاني.",
+      sampling_disabled: "الخدمة مش متاحة على الحساب ده.",
+      rate_limited: "الطلبات كتير في وقت قصير. استنى شوية وجرّب تاني.",
+      prompt_too_large: "النص طويل جدًا. اختصر التفاصيل شوية وجرّب تاني.",
+      refused: "مقدرتش أحلل النص ده. اكتب استفسارك عن فحص الأشعة المطلوب.",
+      session_expired: "سجّل دخول تاني وجرّب."
+    };
+    return m[code] || "حصلت مشكلة وإحنا بنجهز الشرح. جرّب تاني أو استكشف الأمثلة الجاهزة.";
+  }
+
+  function getSample() {
+    if (!window.claude || typeof window.claude.use !== "function") return Promise.resolve(null);
+    return window.claude.use("sample");
+  }
+
+  var LANG = {
+    eg: "simple, reassuring, practical Egyptian Arabic (colloquial, warm and clear)",
+    msa: "simple Modern Standard Arabic (clear, supportive, and easy to follow)",
+    en: "plain, reassuring English at a clear everyday reading level"
+  };
+
+  var OVERALL = {
+    normal: "جاهز ومطّمن",
+    minor: "يحتاج تحضير بسيط",
+    follow_up: "يتطلب تعليمات مسبقة",
+    urgent: "تنبيه أمان مهم"
+  };
+
+  var LEVEL = {
+    normal: "معلومة أساسية",
+    note: "إرشاد مفيد",
+    attention: "نقطة مهمة"
+  };
+
+  function buildPrompt(text, lang) {
+    return [
+      "You are a reassuring patient educator for the Radiology Care app.",
+      "Analyze the user's radiology exam inquiry or script and explain preparation instructions, what happens during the scan, and post-scan tips.",
+      "Write all explanatory text in: " + LANG[lang] + ". Keep quoted phrases copied exactly from the user's text.",
+      "",
+      "Rules:",
+      "- Never diagnose medical conditions or interpret diagnostic results.",
+      "- Focus on patient comfort, safety checks (pregnancy, metal implants, kidney function for contrast), preparation steps, and what happens during the procedure.",
+      "- If the text is completely unrelated to radiology, medical imaging, or health, reply with {\"isReport\": false, \"message\": \"<one short sentence in the chosen language>\"}.",
+      "",
+      "Reply with only one JSON object, no other text, in this shape:",
+      "{",
+      "  \"isReport\": true,",
+      "  \"studyType\": \"short label describing the radiology exam or topic\",",
+      "  \"overall\": \"normal\" | \"minor\" | \"follow_up\" | \"urgent\",",
+      "  \"score\": 90,",
+      "  \"pillars\": { \"nutrition\": 90, \"activity\": 85, \"recovery\": 95 },",
+      "  \"headline\": \"one reassuring sentence summarizing the exam preparation\",",
+      "  \"summary\": \"2-4 sentences explaining how the exam works and why preparation is simple\",",
+      "  \"findings\": [ { \"quote\": \"exact short phrase copied from user text\", \"plain\": \"key point explained\", \"meaning\": \"practical guidance for the patient\", \"level\": \"normal\" | \"note\" | \"attention\" } ],",
+      "  \"glossary\": [ { \"term\": \"radiology concept relevant to their exam\", \"plain\": \"simple practical explanation\" } ],",
+      "  \"questions\": [ \"3-4 helpful questions to ask the radiologist or technologist\" ],",
+      "  \"nextSteps\": [ \"3-4 clear preparation steps before and after the scan\" ]",
+      "}",
+      "",
+      "USER TEXT:",
+      "\"\"\"",
+      text,
+      "\"\"\""
+    ].join("\n");
+  }
+
+  function clean(res) {
+    var ok = { normal: 1, minor: 1, follow_up: 1, urgent: 1 };
+    var lv = { normal: 1, note: 1, attention: 1 };
+    var arr = function (a) { return Array.isArray(a) ? a : []; };
+    var s = function (v) { return typeof v === "string" ? v : ""; };
+    var num = function (v, def) { var n = Number(v); return isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : def; };
+    var p = res && res.pillars ? res.pillars : {};
+    return {
+      isReport: res && res.isReport !== false,
+      message: s(res && res.message),
+      studyType: s(res.studyType),
+      overall: ok[res.overall] ? res.overall : "normal",
+      score: num(res && res.score, 90),
+      pillars: {
+        nutrition: num(p.nutrition, 90),
+        activity: num(p.activity, 88),
+        recovery: num(p.recovery, 92)
+      },
+      headline: s(res.headline),
+      summary: s(res.summary),
+      findings: arr(res.findings).map(function (f) {
+        return { quote: s(f && f.quote), plain: s(f && f.plain), meaning: s(f && f.meaning), level: lv[f && f.level] ? f.level : "note" };
+      }).filter(function (f) { return f.plain; }),
+      glossary: arr(res.glossary).map(function (g) { return { term: s(g && g.term), plain: s(g && g.plain) }; }).filter(function (g) { return g.term && g.plain; }),
+      questions: arr(res.questions).map(s).filter(Boolean),
+      nextSteps: arr(res.nextSteps).map(s).filter(Boolean)
+    };
+  }
+
+  function lightUp(i, on) {
+    var m = hlEl.querySelector('[data-i="' + i + '"]');
+    var f = resEl.querySelector('.finding[data-i="' + i + '"]');
+    if (m) m.classList.toggle("on", on);
+    if (f) f.classList.toggle("on", on);
+  }
+
+  function showHighlighted(text, findings) {
+    var lower = text.toLowerCase(), ranges = [];
+    findings.forEach(function (f, i) {
+      if (!f.quote) return;
+      var idx = lower.indexOf(f.quote.toLowerCase());
+      if (idx < 0) return;
+      var end = idx + f.quote.length;
+      var clash = ranges.some(function (r) { return idx < r.end && end > r.start; });
+      if (!clash) ranges.push({ start: idx, end: end, i: i });
+    });
+    ranges.sort(function (a, b) { return a.start - b.start; });
+    hlEl.textContent = "";
+    var pos = 0;
+    ranges.forEach(function (r) {
+      if (r.start > pos) hlEl.appendChild(document.createTextNode(text.slice(pos, r.start)));
+      var m = h("span", { class: "mark l-" + findings[r.i].level, "data-i": String(r.i), tabindex: "0", role: "button", "aria-label": "اعرض شرح الجزء ده" }, [text.slice(r.start, r.end)]);
+      m.addEventListener("mouseenter", function () { lightUp(r.i, true); });
+      m.addEventListener("mouseleave", function () { lightUp(r.i, false); });
+      m.addEventListener("focus", function () { lightUp(r.i, true); });
+      m.addEventListener("blur", function () { lightUp(r.i, false); });
+      m.addEventListener("click", function () {
+        var f = resEl.querySelector('.finding[data-i="' + r.i + '"]');
+        if (f) { f.scrollIntoView({ behavior: "smooth", block: "center" }); lightUp(r.i, true); setTimeout(function () { lightUp(r.i, false); }, 1600); }
+      });
+      hlEl.appendChild(m);
+      pos = r.end;
+    });
+    if (pos < text.length) hlEl.appendChild(document.createTextNode(text.slice(pos)));
+    taEl.hidden = true; hlEl.hidden = false; $("edit-btn").hidden = false;
+  }
+
+  function showEditor() {
+    hlEl.hidden = true; taEl.hidden = false; $("edit-btn").hidden = true; taEl.focus();
+  }
+
+  function section(title, node, extra) {
+    return h("section", { class: "sec panel" }, [
+      extra ? h("div", { class: "row" }, [h("h3", { text: title }), extra]) : h("h3", { text: title }),
+      node
+    ]);
+  }
+
+  function pillarNode(label, pct) {
+    return h("div", { class: "pillar" }, [
+      h("div", { class: "pillar-head" }, [
+        h("span", { text: label }),
+        h("span", { text: pct + "%" })
+      ]),
+      h("div", { class: "pillar-bar" }, [
+        h("div", { class: "pillar-fill", style: "width:" + pct + "%" })
+      ])
+    ]);
+  }
+
+  function renderResult(res, isExample) {
+    resEl.textContent = "";
+    resEl.className = "result";
+    var body = h("div", { class: "body", style: "display:flex;flex-direction:column;gap:16px" });
+
+    var top = h("section", { class: "panel overall" }, [
+      h("div", { class: "overall-grid" }, [
+        h("div", { class: "overall-text" }, [
+          isExample ? h("span", { class: "example-tag", text: "ملخص وتفريغ محتوى الفيديو" }) : null,
+          h("span", { class: "badge b-" + res.overall, text: OVERALL[res.overall] }),
+          h("p", { class: "headline", dir: "auto", text: res.headline }),
+          h("p", { class: "summary", dir: "auto", text: res.summary }),
+          res.studyType ? h("span", { class: "study", dir: "auto", text: "الموضوع: " + res.studyType }) : null
+        ]),
+        h("div", { class: "score-box" }, [
+          h("div", { class: "score-ring", style: "--pct:" + res.score }, [
+            h("span", { text: res.score + "%" })
+          ]),
+          h("span", { class: "score-label", text: "مؤشر الجاهزية" })
+        ])
+      ]),
+      h("div", { class: "pillars" }, [
+        pillarNode("📋 وضوح التعليمات", res.pillars.nutrition),
+        pillarNode("🩺 خطوات الفحص", res.pillars.activity),
+        pillarNode("💙 طمأنة المريض", res.pillars.recovery)
+      ])
+    ]);
+    body.appendChild(top);
+
+    if (res.findings.length) {
+      var ul = h("ul", { class: "findings" });
+      res.findings.forEach(function (f, i) {
+        var li = h("li", { class: "finding", "data-i": String(i), tabindex: "0" }, [
+          h("span", { class: "f-level f-" + f.level, text: LEVEL[f.level] }),
+          h("div", { class: "f-body" }, [
+            f.quote ? h("p", { class: "quote", dir: "auto", text: f.quote }) : null,
+            h("p", { class: "plain", dir: "auto", text: f.plain }),
+            f.meaning ? h("p", { class: "meaning", dir: "auto", text: f.meaning }) : null
+          ])
+        ]);
+        li.addEventListener("mouseenter", function () { lightUp(i, true); });
+        li.addEventListener("mouseleave", function () { lightUp(i, false); });
+        li.addEventListener("focus", function () { lightUp(i, true); });
+        li.addEventListener("blur", function () { lightUp(i, false); });
+        ul.appendChild(li);
+      });
+      body.appendChild(section("تقسيم مشاهد ومحتوى الفيديو", ul));
+    }
+    if (res.glossary.length) {
+      var dl = h("dl", { class: "gloss" });
+      res.glossary.forEach(function (g) {
+        dl.appendChild(h("div", null, [h("dt", { dir: "auto", text: g.term }), h("dd", { dir: "auto", text: g.plain })]));
+      });
+      body.appendChild(section("أنواع الأشعة المذكورة في التطبيق", dl));
+    }
+    if (res.questions.length) {
+      var ol = h("ul", { class: "qs" });
+      res.questions.forEach(function (q) { ol.appendChild(h("li", { dir: "auto", text: q })); });
+      body.appendChild(section("أسئلة مهمة تسألها قبل الفحص", ol));
+    }
+    if (res.nextSteps.length) {
+      var st = h("ul", { class: "steps" });
+      res.nextSteps.forEach(function (q) { st.appendChild(h("li", { dir: "auto", text: q })); });
+      var cp = h("button", { class: "btn small", type: "button", text: "نسخ الخطوات" });
+      cp.addEventListener("click", function () { copyText(res.nextSteps.join("\n"), "اتنسخت الخطوات"); });
+      body.appendChild(section("خطوات الاستفادة من الدليل", st, cp));
+    }
+    body.appendChild(chatPanel());
+    resEl.appendChild(body);
+    state.current = res; state.isExample = isExample;
+    updateShareLinks();
+    showHighlighted(state.analyzedText, res.findings);
+    syncStale();
+  }
+
+  function renderBubbles() {
+    var box = $("bubbles");
+    if (!box) return;
+    box.textContent = "";
+    state.turns.forEach(function (t) {
+      box.appendChild(h("div", { class: "bub " + (t.role === "user" ? "me" : "ai"), dir: "auto", text: t.content }));
+    });
+  }
+
+  function chatPanel() {
+    var input = h("input", { id: "q", type: "text", placeholder: "اسأل عن التحضير لأي نوع أشعة، الصبغة، أو السونار...", "aria-label": "سؤال عن فحوصات الأشعة", autocomplete: "off" });
+    var send = h("button", { class: "btn primary", id: "send", type: "button", text: "اسأل" });
+    var stop = h("button", { class: "btn", id: "cstop", type: "button", text: "إيقاف", hidden: "" });
+    var chips = h("div", { class: "samples" }, ["أستعد إزاي للأشعة بالصبغة؟", "إيه الفرق بين CT و MRI؟", "نصائح بعد الانتهاء من الأشعة؟"].map(function (q) {
+      var c = h("button", { class: "chip", type: "button", text: q });
+      c.addEventListener("click", function () { input.value = q; ask(); });
+      return c;
+    }));
+    send.addEventListener("click", ask);
+    stop.addEventListener("click", function () { if (state.chatCtl) state.chatCtl.abort(); });
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ask(); } });
+    var wrap = h("div", { class: "chat" }, [chips, h("div", { class: "bubbles", id: "bubbles" }), h("div", { class: "ask" }, [input, send, stop]), h("p", { class: "msg", id: "cerr", hidden: "" })]);
+    var sec = section("مساعد Radiology Care التفاعلي", wrap);
+    setTimeout(renderBubbles, 0);
+    return sec;
+  }
+
+  function ask() {
+    var input = $("q");
+    var q = input.value.trim();
+    if (!q || state.chatBusy) return;
+    var cerr = $("cerr"); cerr.hidden = true;
+    getSample().then(function (sample) {
+      if (!sample) { cerr.textContent = "المحادثة التفاعلية تتطلب تشغيل الصفحة داخل بيئة تدعم الذكاء الاصطناعي."; cerr.hidden = false; return; }
+      state.chatBusy = true;
+      input.value = "";
+      state.turns.push({ role: "user", content: q });
+      var reply = { role: "assistant", content: "..." };
+      state.turns.push(reply);
+      renderBubbles();
+      $("send").disabled = true; $("cstop").hidden = false;
+      var rules = "You are the Radiology Care assistant. Answer follow-up questions about medical imaging exams (X-ray, CT, MRI, Ultrasound), preparation instructions, and post-exam care in the same language and tone the user writes in (default: warm Egyptian Arabic). Never diagnose. Keep answers under 120 words.\n\nCONTEXT:\n\"\"\"\n" + state.analyzedText + "\n\"\"\"";
+      var hist = state.turns.slice(0, -1).slice(-9);
+      var ctl = new AbortController(); state.chatCtl = ctl;
+      sample([{ role: "user", content: rules }].concat(hist), {
+        cache: false, modelTier: "quick", signal: ctl.signal,
+        onText: function (u) { reply.content = u.text; renderBubbles(); }
+      }).then(function (r) { reply.content = r.text; }, function (e) {
+        if (e && e.text) { reply.content = e.text; }
+        else { state.turns.splice(state.turns.indexOf(reply), 1); state.turns.splice(state.turns.length - 1, 1); }
+        if (!e || e.code !== "cancelled") { cerr.textContent = copyFor(e && e.code); cerr.hidden = false; }
+      }).then(function () {
+        state.chatBusy = false; state.chatCtl = null;
+        var s = $("send"); if (s) s.disabled = false;
+        var c = $("cstop"); if (c) c.hidden = true;
+        renderBubbles();
+      });
+    });
+  }
+
+  function syncStale() {
+    var stale = taEl.value.trim() !== state.analyzedText.trim();
+    resEl.classList.toggle("stale", stale);
+    var old = resEl.querySelector(".stale-note");
+    if (stale && !old && resEl.firstChild) {
+      resEl.insertBefore(h("div", { class: "stale-note", text: "الشرح المعروض للنص السابق. اضغط «اشرح لي الاستعداد» لتحليل النص الجديد." }), resEl.firstChild);
+    } else if (!stale && old) { old.remove(); }
+  }
+
+  function setBusy(b) {
+    state.busy = b;
+    $("go-btn").disabled = b; $("stop-btn").hidden = !b;
+  }
+
+  function progressView(stage) {
+    resEl.textContent = "";
+    resEl.className = "result";
+    resEl.appendChild(h("section", { class: "panel progress" }, [
+      h("p", { id: "stage", text: stage }),
+      h("div", { class: "skel", style: "width:80%" }), h("div", { class: "skel", style: "width:95%" }),
+      h("div", { class: "skel", style: "width:60%" }), h("div", { class: "skel", style: "width:88%" })
+    ]));
+  }
+
+  function explain() {
+    var text = taEl.value.trim();
+    showErr("");
+    if (text.length < 10) { showErr("اكتب اسم الفحص أو استفسارك بالتفصيل الأول."); return; }
+    var lang = document.querySelector('input[name="lang"]:checked').value;
+    getSample().then(function (sample) {
+      if (!sample) { showErr("التحليل المباشر بالذكاء الاصطناعي مش متاح في المتصفح الحالي؛ تقدر تستعرض نص الفيديو الكامل وتتبّع قائمة الاستعداد في التبويب الثالث."); return; }
+      if (hlEl.hidden === false) showEditor();
+      setBusy(true);
+      progressView("بنجهز تعليمات الاستعداد...");
+      var ctl = new AbortController(); state.ctl = ctl;
+      sample.json(buildPrompt(text, lang), {
+        signal: ctl.signal, modelTier: "default",
+        onText: function () { var s = $("stage"); if (s) s.textContent = "بنرتب خطوات الفحص والإرشادات..."; }
+      }).then(function (raw) {
+        var res = clean(raw || {});
+        if (!res.isReport) {
+          renderResult(clean(EXAMPLE), true);
+          showErr(res.message || "اكتب استفسار متعلق بفحوصات الأشعة عشان نقدر نساعدك.");
+          return;
+        }
+        state.analyzedText = text; state.turns = [];
+        renderResult(res, false);
+        resEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, function (e) {
+        renderResult(state.current, state.isExample);
+        if (!e || e.code !== "cancelled") showErr(copyFor(e && e.code));
+      }).then(function () { setBusy(false); state.ctl = null; });
+    });
+  }
+
+  // Share buttons logic
+  $("share-native-btn").addEventListener("click", function () {
+    var shareData = {
+      title: "Radiology Care — دليلك لفهم فحوصات الأشعة",
+      text: buildShareText()
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(function () {});
+    } else {
+      copyText(buildShareText(), "اتنسخ نص الفيديو بالكامل — الصقه في واتساب أو تيليجرام");
+    }
+  });
+
+  $("copy-summary-btn").addEventListener("click", function () {
+    copyText(buildShareText(), "اتنسخ نص الفيديو بالكامل");
+  });
+
+  $("download-summary-btn").addEventListener("click", function () {
+    var blob = new Blob([buildShareText()], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "نص-فيديو-Radiology-Care.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast("تم حفظ الملف النصي");
+  });
+
+  // Tabs logic
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab-btn").forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(function (p) {
+        p.hidden = p.id !== "tab-" + target;
+      });
+    });
+  });
+
+  // Theme Toggle
+  $("theme-toggle").addEventListener("click", function () {
+    var root = document.documentElement;
+    var isDark = root.getAttribute("data-theme") === "dark";
+    root.setAttribute("data-theme", isDark ? "light" : "dark");
+    toast(isDark ? "تم التبديل للمظهر الفاتح" : "تم التبديل للمظهر الداكن");
+  });
+
+  // Interactive Checklist
+  function renderChecklist() {
+    var type = $("exam-select").value;
+    var items = PREP_DATA[type] || [];
+    var box = $("prep-list");
+    box.textContent = "";
+    items.forEach(function (txt) {
+      var chk = h("input", { type: "checkbox" });
+      var lbl = h("label", { class: "chk-item" }, [chk, h("span", { text: txt })]);
+      chk.addEventListener("change", function () {
+        lbl.classList.toggle("done", chk.checked);
+      });
+      box.appendChild(lbl);
+    });
+  }
+  $("exam-select").addEventListener("change", renderChecklist);
+  renderChecklist();
+
+  // Wire up Samples & Initial View
+  var sbox = $("samples");
+  SAMPLES.forEach(function (s) {
+    var b = h("button", { class: "chip", type: "button", text: s.name });
+    b.addEventListener("click", function () { if (!hlEl.hidden) showEditor(); taEl.value = s.text; showErr(""); syncStale(); });
+    sbox.appendChild(b);
+  });
+  taEl.value = SAMPLES[0].text;
+  taEl.addEventListener("input", syncStale);
+  $("go-btn").addEventListener("click", explain);
+  $("stop-btn").addEventListener("click", function () { if (state.ctl) state.ctl.abort(); });
+  $("edit-btn").addEventListener("click", showEditor);
+  renderResult(clean(EXAMPLE), true);
+  updateShareLinks();
+})();
+</script>
+
+</body>
+</html>

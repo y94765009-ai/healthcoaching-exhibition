@@ -1,0 +1,1342 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RadVision AI — رفيقك الذكي للأشعة التشخيصية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f1f5f3;
+  --surface: #ffffff;
+  --surface-2: #e8f0ec;
+  --fg: #10241a;
+  --muted: #4b6357;
+  --line: #cce0d5;
+  --accent: #166545;
+  --accent-hover: #104e35;
+  --accent-fg: #ffffff;
+  --accent-soft: #d7ede2;
+  --ok: #1f7347;
+  --ok-bg: #dcf1e6;
+  --note: #1f5f8b;
+  --note-bg: #dfedf7;
+  --attn: #965b08;
+  --attn-bg: #fcf0d8;
+  --crit: #b52f26;
+  --crit-bg: #fce6e4;
+  --shadow-sm: 0 2px 8px rgba(16, 36, 26, 0.05);
+  --shadow-md: 0 8px 24px rgba(16, 36, 26, 0.08);
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1410;
+    --surface: #131f19;
+    --surface-2: #1a2a22;
+    --fg: #e6efe9;
+    --muted: #8fa89c;
+    --line: #253a30;
+    --accent: #48c28f;
+    --accent-hover: #63d4a4;
+    --accent-fg: #061910;
+    --accent-soft: #153225;
+    --ok: #5ec990;
+    --ok-bg: #143021;
+    --note: #6eb0e0;
+    --note-bg: #152938;
+    --attn: #ebae4e;
+    --attn-bg: #382910;
+    --crit: #ff7b6e;
+    --crit-bg: #3b1c1a;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1410;
+  --surface: #131f19;
+  --surface-2: #1a2a22;
+  --fg: #e6efe9;
+  --muted: #8fa89c;
+  --line: #253a30;
+  --accent: #48c28f;
+  --accent-hover: #63d4a4;
+  --accent-fg: #061910;
+  --accent-soft: #153225;
+  --ok: #5ec990;
+  --ok-bg: #143021;
+  --note: #6eb0e0;
+  --note-bg: #152938;
+  --attn: #ebae4e;
+  --attn-bg: #382910;
+  --crit: #ff7b6e;
+  --crit-bg: #3b1c1a;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 56px;
+}
+button, textarea, input, select { font: inherit; color: inherit; }
+button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible, .mark:focus-visible, .finding:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+.app { max-width: 1220px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+/* Share Strip */
+.share-bar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.share-title {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.share-btn {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .15s;
+}
+.share-btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.share-btn.wa:hover { background: #dcfce7; color: #166534; border-color: #22c55e; }
+.share-btn.tg:hover { background: #e0f2fe; color: #0369a1; border-color: #0ea5e9; }
+
+/* Hero Banner */
+.hero {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0d3b28 0%, #166545 55%, #1e825a 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  min-height: 220px;
+}
+.hero-content {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  z-index: 2;
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.16);
+  backdrop-filter: blur(6px);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 600;
+}
+.theme-btn {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: #fff;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+.theme-btn:hover { background: rgba(255,255,255,0.28); }
+.hero h1 { margin: 0; font-size: 1.9rem; line-height: 1.25; font-weight: 700; }
+.hero p { margin: 0; color: rgba(255,255,255,0.92); font-size: .98rem; max-width: 60ch; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.hero-pill {
+  background: rgba(0,0,0,0.22);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: .8rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-visual {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 32, 22, 0.35);
+}
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  display: block;
+}
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, transparent 50%, #166545 100%);
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+  background: var(--surface);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+.tab-btn {
+  flex: 1;
+  min-width: 140px;
+  border: 0;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: .94rem;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all .2s;
+}
+.tab-btn:hover { color: var(--fg); background: var(--surface-2); }
+.tab-btn.active { background: var(--accent); color: var(--accent-fg); }
+
+.notice {
+  background: var(--surface-2);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: .88rem;
+  color: var(--muted);
+}
+.notice b { color: var(--fg); font-weight: 600; }
+
+/* Main Analyzer Layout */
+.layout { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow-sm); }
+.panel h2 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 700; }
+.label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.label-row h2 { margin: 0; }
+
+.samples { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 13px; cursor: pointer; font-size: .84rem; transition: all .15s; }
+.chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.samples-label { font-size: .82rem; color: var(--muted); width: 100%; font-weight: 500; }
+
+textarea#report {
+  width: 100%; min-height: 240px; resize: vertical; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; font-family: var(--font-body); font-size: .92rem; line-height: 1.8;
+}
+#hl { min-height: 240px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-family: var(--font-body); font-size: .92rem; line-height: 1.9; white-space: pre-wrap; background: var(--surface); overflow-wrap: anywhere; }
+.mark { border-radius: 4px; padding: 1px 5px; cursor: pointer; transition: outline .15s; }
+.mark.l-normal { background: var(--ok-bg); }
+.mark.l-note { background: var(--note-bg); }
+.mark.l-attention { background: var(--attn-bg); }
+.mark.on { outline: 2px solid var(--accent); font-weight: 600; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { padding: 5px 12px; font-size: .85rem; cursor: pointer; background: var(--surface); }
+.seg input:checked + label { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+.seg label + input + label, .seg input + label + input + label { border-inline-start: 1px solid var(--line); }
+
+.btn { border: 1px solid var(--line); background: var(--surface-2); border-radius: 8px; padding: 8px 18px; cursor: pointer; font-weight: 600; font-size: .94rem; transition: all .15s; }
+.btn:hover { border-color: var(--accent); }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.small { padding: 4px 12px; font-size: .82rem; font-weight: 600; }
+.link { background: none; border: 0; color: var(--accent); cursor: pointer; font-size: .85rem; text-decoration: underline; padding: 0; }
+
+/* Results & Score Gauges */
+.result { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.result.stale .body { opacity: .52; }
+.stale-note { background: var(--attn-bg); color: var(--attn); border-radius: 8px; padding: 8px 14px; font-size: .88rem; font-weight: 600; }
+.example-tag { font-size: .8rem; color: var(--muted); }
+
+.overall-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+.overall-text { display: flex; flex-direction: column; gap: 8px; }
+.badge { align-self: start; padding: 3px 14px; border-radius: 999px; font-weight: 700; font-size: .84rem; }
+.b-normal { background: var(--ok-bg); color: var(--ok); }
+.b-minor { background: var(--note-bg); color: var(--note); }
+.b-follow_up { background: var(--attn-bg); color: var(--attn); }
+.b-urgent { background: var(--crit-bg); color: var(--crit); }
+.headline { margin: 0; font-size: 1.35rem; line-height: 1.45; font-weight: 700; }
+.summary { margin: 0; color: var(--fg); max-width: 64ch; font-size: .96rem; }
+.study { color: var(--muted); font-size: .85rem; }
+
+.score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-width: 120px;
+  text-align: center;
+}
+.score-ring {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  background: conic-gradient(var(--accent) calc(var(--pct, 65) * 1%), var(--line) 0);
+  position: relative;
+}
+.score-ring::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.score-ring span { position: relative; z-index: 1; }
+.score-label { font-size: .78rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+/* Pillar Bars */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.pillar { background: var(--surface-2); padding: 10px 12px; border-radius: 8px; }
+.pillar-head { display: flex; justify-content: space-between; font-size: .82rem; font-weight: 600; margin-bottom: 6px; }
+.pillar-bar { height: 7px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.pillar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width .4s ease; }
+
+.sec h3 { margin: 0 0 10px; font-size: .92rem; color: var(--accent); font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.findings { list-style: none; margin: 0; padding: 0; }
+.finding { display: grid; grid-template-columns: 7.8em minmax(0, 1fr); gap: 6px 14px; padding: 14px 8px; border-top: 1px solid var(--line); border-radius: 8px; transition: background .15s; }
+.finding:first-child { border-top: 0; padding-top: 4px; }
+.finding.on { background: var(--accent-soft); }
+.f-level { align-self: start; text-align: center; padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+.f-normal { background: var(--ok-bg); color: var(--ok); }
+.f-note { background: var(--note-bg); color: var(--note); }
+.f-attention { background: var(--attn-bg); color: var(--attn); }
+.f-body { min-width: 0; }
+.quote { font-size: .83rem; color: var(--muted); margin: 0 0 4px; overflow-wrap: anywhere; text-align: start; background: var(--surface-2); display: inline-block; padding: 2px 9px; border-radius: 5px; }
+.plain { margin: 0; font-weight: 700; }
+.meaning { margin: 4px 0 0; color: var(--muted); font-size: .94rem; }
+
+.gloss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin: 0; }
+.gloss div { background: var(--surface-2); padding: 10px 12px; border-radius: 8px; }
+.gloss dt { font-size: .9rem; color: var(--accent); font-weight: 700; }
+.gloss dd { margin: 3px 0 0; font-size: .9rem; color: var(--fg); }
+.qs, .steps { margin: 0; padding-inline-start: 1.3em; }
+.qs li, .steps li { margin-bottom: 6px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.row h3 { margin: 0; }
+
+/* Knowledge Hub & Visual Guides (Tab 2) */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+.guide-img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+.guide-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.guide-tag {
+  align-self: start;
+  font-size: .78rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.guide-card h3 { margin: 0; font-size: 1.15rem; }
+.guide-card p { margin: 0; font-size: .92rem; color: var(--muted); }
+.guide-list { margin: 4px 0 0; padding-inline-start: 1.2em; font-size: .9rem; }
+.guide-list li { margin-bottom: 5px; }
+
+/* Radiology Journey & Safety Visual Diagram */
+.plate-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.plate-svg-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.plate-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.legend-item { background: var(--surface-2); padding: 12px; border-radius: 10px; border-inline-start: 4px solid var(--c, var(--accent)); }
+.legend-item strong { display: block; font-size: .95rem; margin-bottom: 2px; }
+.legend-item span { font-size: .86rem; color: var(--muted); }
+
+/* Interactive Prep & Safety Checklist (Tab 3) */
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: .84rem; font-weight: 600; color: var(--muted); }
+.field input, .field select {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: .95rem;
+}
+.calc-result {
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  text-align: center;
+}
+.stat-box strong { display: block; font-size: 1.25rem; color: var(--accent); }
+.stat-box span { font-size: .8rem; color: var(--muted); }
+
+.check-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: .92rem;
+  cursor: pointer;
+}
+.check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+
+/* Progress & Chat */
+.progress { display: flex; flex-direction: column; gap: 12px; padding: 8px 0; }
+.progress p { margin: 0; font-weight: 600; }
+.skel { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--surface-2), var(--line), var(--surface-2)); background-size: 200% 100%; animation: sh 1.4s linear infinite; }
+@keyframes sh { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.bubbles { display: flex; flex-direction: column; gap: 8px; }
+.bub { padding: 9px 14px; border-radius: 10px; max-width: 92%; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .94rem; }
+.bub.me { align-self: flex-start; background: var(--accent-soft); }
+.bub.ai { align-self: flex-end; background: var(--surface-2); }
+.ask { display: flex; gap: 8px; }
+.ask input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--surface); }
+.msg { color: var(--crit); font-size: .9rem; margin: 6px 0 0; }
+
+#toast { position: fixed; inset-inline: 0; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; pointer-events: none; z-index: 20; }
+#toast span { background: var(--fg); color: var(--bg); padding: 8px 18px; border-radius: 8px; font-size: .9rem; font-weight: 600; opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+#toast.show span { opacity: 1; transform: none; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { height: 150px; }
+  .hero-visual::after { background: linear-gradient(to bottom, transparent 40%, #166545 100%); }
+  .layout, .guide-grid, .calc-grid { grid-template-columns: minmax(0, 1fr); }
+  .plate-section { grid-template-columns: 1fr; text-align: center; }
+  .plate-legend { text-align: start; }
+}
+@media (max-width: 600px) {
+  .hero-content { padding: 20px; }
+  .hero h1 { font-size: 1.45rem; }
+  .overall-grid { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr; }
+  .gloss, .form-grid, .calc-result, .plate-legend { grid-template-columns: minmax(0, 1fr); }
+  .finding { grid-template-columns: minmax(0, 1fr); }
+  .f-level { justify-self: start; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel { animation: none; }
+  #toast span { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app" dir="rtl" lang="ar">
+  <!-- Quick Share Bar -->
+  <div class="share-bar" role="region" aria-label="أدوات المشاركة">
+    <span class="share-title">🔗 مشاركة دليل RadVision AI والملخص:</span>
+    <div class="share-actions">
+      <button class="share-btn" id="share-native-btn" type="button">📤 مشاركة سريعة</button>
+      <a class="share-btn wa" id="share-wa-link" href="#" target="_blank" rel="noopener noreferrer">💬 واتساب</a>
+      <a class="share-btn tg" id="share-tg-link" href="#" target="_blank" rel="noopener noreferrer">✈️ تيليجرام</a>
+      <button class="share-btn" id="copy-summary-btn" type="button">📋 نسخ ملخص جاهز للنشر</button>
+      <button class="share-btn" id="download-summary-btn" type="button">⬇️ حفظ ملخص (.txt)</button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-top">
+        <span class="brand-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12 2.1 9.1"/><path d="M12 12l6.4 7.7"/></svg>
+          RadVision AI — Your Smart Radiology Companion
+        </span>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر">🌓 المظهر</button>
+      </div>
+      <h1>RadVision AI — رفيقك الذكي للأشعة</h1>
+      <p>رعاية أذكى وغدٍ أكثر إشراقاً: وضوح وطمأنينة في رحلة الأشعة التشخيصية عبر الإجابة عن أسئلتك، متابعة قائمة الاستعداد للفحص، وبروتوكولات السلامة.</p>
+      <div class="hero-pills">
+        <span class="hero-pill">🤖 مساعد الأشعة الذكي</span>
+        <span class="hero-pill">✅ قائمة التحقق والاستعداد</span>
+        <span class="hero-pill">🛡️ السلامة والمئزر الواقي</span>
+        <span class="hero-pill">🧭 سجل الفحوصات والتنقل</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80" alt="رعاية طبية حديثة وتصوير تشخيصي آمن" loading="lazy">
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs" role="tablist" aria-label="أقسام المنصة">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="analyzer">🔍 محلل أسئلة واستعداد المريض</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="guides">📚 الدليل المصور للأشعة والسلامة</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="calculators">✅ قائمة الجاهزية ومؤشر الأمان</button>
+  </nav>
+
+  <div class="notice" role="note">
+    <span><b>للتوعية الطبية والوقائية فقط.</b> المعلومات المعروضة هنا إرشادية لشرح إجراءات الأشعة التشخيصية وبروتوكولات السلامة العامة، ولا تُغني عن توجيهات أخصائي الأشعة أو الطبيب المعالج لحالتك الخاصة.</span>
+  </div>
+
+  <!-- TAB 1: Interactive Patient Scenario & Question Analyzer -->
+  <main id="tab-analyzer" class="tab-panel">
+    <div class="layout">
+      <section class="panel" aria-labelledby="in-h">
+        <div class="label-row">
+          <h2 id="in-h">حالتك أو أسئلتك عن الفحص الإشعاعي</h2>
+          <button class="link" id="edit-btn" type="button" hidden>عدّل النص</button>
+        </div>
+        <div class="samples" id="samples">
+          <span class="samples-label">اختر سيناريو جاهزاً من الفيديو أو اكتب أسئلتك واستعدادك للفحص:</span>
+        </div>
+        <textarea id="report" aria-label="نص أسئلة المريض وحالة الاستعداد لفحص الأشعة" spellcheck="false" dir="auto" placeholder="اكتب أسئلتك عن الفحص (مثل: ما هو الرنين المغناطيسي وهل هو آمن؟)، أو خطوات استعدادك وقائمة التحقق وبروتوكولات السلامة..."></textarea>
+        <div id="hl" hidden dir="auto" aria-label="النص مع تمييز النقاط الأساسية"></div>
+        <div class="controls">
+          <div class="seg" role="radiogroup" aria-label="أسلوب الشرح">
+            <input type="radio" name="lang" id="lg-eg" value="eg" checked><label for="lg-eg">مصري</label>
+            <input type="radio" name="lang" id="lg-ar" value="msa"><label for="lg-ar">فصحى مبسطة</label>
+            <input type="radio" name="lang" id="lg-en" value="en"><label for="lg-en">English</label>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="stop-btn" type="button" hidden>إيقاف</button>
+            <button class="btn primary" id="go-btn" type="button">حلّل وجاوبني</button>
+          </div>
+        </div>
+        <p class="msg" id="err" role="alert" hidden></p>
+      </section>
+
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <!-- TAB 2: Visual Guides & Radiology Features -->
+  <section id="tab-guides" class="tab-panel" hidden style="display:flex;flex-direction:column;gap:20px">
+    <div class="plate-section">
+      <div class="plate-svg-wrap">
+        <svg width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="مزايا تطبيق RadVision AI الأربع الأساسية">
+          <circle cx="120" cy="120" r="112" fill="var(--surface-2)" stroke="var(--line)" stroke-width="3"/>
+          <path d="M120,120 L120,16 A104,104 0 0,0 16,120 Z" fill="#166545" opacity="0.9"/>
+          <path d="M120,120 L224,120 A104,104 0 0,0 120,16 Z" fill="#1f5f8b" opacity="0.9"/>
+          <path d="M120,120 L120,224 A104,104 0 0,0 224,120 Z" fill="#2b9348" opacity="0.9"/>
+          <path d="M120,120 L16,120 A104,104 0 0,0 120,224 Z" fill="#965b08" opacity="0.9"/>
+          <circle cx="120" cy="120" r="104" fill="none" stroke="#fff" stroke-width="2"/>
+          <line x1="120" y1="16" x2="120" y2="224" stroke="#fff" stroke-width="3"/>
+          <line x1="16" y1="120" x2="224" y2="120" stroke="#fff" stroke-width="3"/>
+          <text x="68" y="82" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">المساعد</text>
+          <text x="68" y="98" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">الذكي AI</text>
+          <text x="172" y="82" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">التحضير</text>
+          <text x="172" y="98" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">للفحص</text>
+          <text x="172" y="162" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">السلامة</text>
+          <text x="172" y="178" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">الإشعاعية</text>
+          <text x="68" y="162" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">السجل</text>
+          <text x="68" y="178" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">والتنقل</text>
+        </svg>
+        <span style="font-size:.82rem;color:var(--muted);font-weight:600">محاور تجربة RadVision AI</span>
+      </div>
+      <div>
+        <h2 style="margin:0 0 8px">منظومة RadVision AI لوضوح واطمئنان المريض</h2>
+        <p style="margin:0 0 14px;color:var(--muted);font-size:.95rem">يجمع التطبيق بين الذكاء الاصطناعي التوضيحي وإرشادات السلامة داخل قسم الأشعة ليصل المريض إلى غرفة الفحص بثقة واستعداد كامل:</p>
+        <div class="plate-legend">
+          <div class="legend-item" style="--c:#166545">
+            <strong>مساعد الأشعة الذكي (AI Smart Assistance)</strong>
+            <span>يجيب عن أسئلتك بلغة مبسطة، مثل شرح الرنين المغناطيسي (MRI) واعتماده على المغناطيسات القوية وموجات الراديو.</span>
+          </div>
+          <div class="legend-item" style="--c:#1f5f8b">
+            <strong>التحضير للفحص (Scan Preparation)</strong>
+            <span>متابعة قائمة التحقق (Checklist) والتأكد من جاهزية المريض قبل التوجه إلى غرفة الفحص.</span>
+          </div>
+          <div class="legend-item" style="--c:#2b9348">
+            <strong>السلامة الإشعاعية (Radiation Safety)</strong>
+            <span>تطبيق الاحتياطات الوقائية مثل ارتداء المئزر الواقي واستعراض بروتوكولات السلامة التفصيلية للفحص.</span>
+          </div>
+          <div class="legend-item" style="--c:#965b08">
+            <strong>سجل الفحوصات والتنقل الذكي</strong>
+            <span>تنظيم سجل الفحوصات السابقة (Scan History) وتسهيل التنقل الذكي داخل المستشفى (Smart Hospital Navigation).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-grid">
+      <article class="guide-card">
+        <img class="guide-img" src="https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=700&q=80" alt="جهاز تصوير طبي متقدم وفحص تشخيصي" loading="lazy">
+        <div class="guide-body">
+          <span class="guide-tag">المحور الأول: فهم الفحص</span>
+          <h3>الرنين المغناطيسي وأسئلة الأشعة</h3>
+          <p>إزالة القلق تبدأ بفهم آلية عمل الفحص والفرق بين التقنيات التشخيصية المختلفة.</p>
+          <ul class="guide-list">
+            <li><b>الرنين المغناطيسي (MRI):</b> يعتمد على مغناطيسات قوية وموجات راديو للحصول على صور تفصيلية دقيقة.</li>
+            <li><b>الوضوح قبل الدخول:</b> اسأل عن مدة الفحص، مستوى الصوت، وهل يتطلب صبغة أو تحضيراً مسبقاً.</li>
+            <li><b>دعم المساعد الذكي:</b> يختصر المصطلحات الطبية في إجابات واضحة ومباشرة.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="guide-card">
+        <img class="guide-img" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80" alt="فريق طبي يشرح إجراءات السلامة للمريض" loading="lazy">
+        <div class="guide-body">
+          <span class="guide-tag">المحور الثاني: الوقاية</span>
+          <h3>المئزر الواقي وبروتوكولات السلامة</h3>
+          <p>الالتزام بالاحتياطات الوقائية داخل قسم الأشعة يحمي المريض ويضمن دقة الفحص.</p>
+          <ul class="guide-list">
+            <li><b>المئزر الواقي (Protective Apron):</b> من أبرز الاحتياطات الوقائية التي يرتديها المريض عند الحاجة وفق البروتوكول.</li>
+            <li><b>إفصاح دقيق عن المعادن والغرسات:</b> إبلاغ الفريق الطبي بأي أجهزة طبية أو معدنية قبل الرنين المغناطيسي.</li>
+            <li><b>مراجعة البروتوكول عبر التطبيق:</b> الاطلاع على تفاصيل إجراءات الأمان الخاصة بنوع الفحص.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="guide-card">
+        <img class="guide-img" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=80" alt="متابعة الفحوصات الطبية رقمياً" loading="lazy">
+        <div class="guide-body">
+          <span class="guide-tag">المحور الثالث: التنظيم</span>
+          <h3>قائمة التحقق وسجل الفحوصات</h3>
+          <p>إكمال خطوات الاستعداد يجعل انتقالك إلى غرفة الفحص أكثر سلاسة وطمأنينة.</p>
+          <ul class="guide-list">
+            <li><b>قائمة التحقق مكتملة:</b> تأكيد إتمام كل بنود الاستعداد قبل بدء الفحص.</li>
+            <li><b>سجل الفحوصات (Scan History):</b> الاحتفاظ بتاريخ الفحوصات وبياناتها في مكان منظم.</li>
+            <li><b>التنقل الذكي داخل المستشفى:</b> الوصول بسهولة إلى أقسام الاستقبال والفحص دون تأخير.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TAB 3: Interactive Readiness & Safety Check -->
+  <section id="tab-calculators" class="tab-panel" hidden>
+    <div class="calc-grid">
+      <div class="panel">
+        <h2>✅ قائمة التحقق السريعة قبل الفحص (Checklist)</h2>
+        <p style="font-size:.9rem;color:var(--muted);margin-top:0">حدّد العناصر التي أتممتها في رحلة استعدادك لفحص الأشعة لقياس نسبة الجاهزية:</p>
+        <ul class="check-list" id="prep-checklist">
+          <li class="check-item"><input type="checkbox" class="chk-item" checked><span>فهمت طبيعة الفحص وأجبت عن أسئلتي مع المساعد الذكي أو الفريق الطبي.</span></li>
+          <li class="check-item"><input type="checkbox" class="chk-item" checked><span>راجعت تعليمات التحضير المسبق للفحص (Scan Preparation) مثل الصيام أو الملابس المناسبة.</span></li>
+          <li class="check-item"><input type="checkbox" class="chk-item" checked><span>أبلغت عن أي معادن أو أجهزة طبية أو حساسية قبل دخول غرفة الفحص.</span></li>
+          <li class="check-item"><input type="checkbox" class="chk-item"><span>اطلعت على بروتوكولات السلامة وارتديت المئزر الواقي عند توجيه الفريق بذلك.</span></li>
+          <li class="check-item"><input type="checkbox" class="chk-item"><span>جهّزت سجل الفحوصات السابق وتأكدت من مسار التنقل داخل المستشفى.</span></li>
+        </ul>
+        <div class="calc-result">
+          <div class="stat-box">
+            <strong id="chk-pct">60%</strong>
+            <span>نسبة اكتمال الاستعداد</span>
+          </div>
+          <div class="stat-box">
+            <strong id="chk-count">3 / 5</strong>
+            <span>بنود محققة</span>
+          </div>
+          <div class="stat-box">
+            <strong id="chk-status">قيد الاستكمال</strong>
+            <span>حالة الجاهزية</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>🛡️ ملخص رسائل RadVision AI الأساسية</h2>
+        <p style="font-size:.9rem;color:var(--muted);margin-top:0">الرسائل المحورية التي يبرزها الفيديو لتجربة فحص إشعاعي مطمئنة:</p>
+        <ul class="steps" style="margin-top:10px">
+          <li><b>وضوح وثقة للمريض:</b> تقديم إجابات فورية ومبسطة حول فحوصات الأشعة وتقنياتها مثل الرنين المغناطيسي (MRI).</li>
+          <li><b>جاهزية قبل غرفة الفحص:</b> إتمام قائمة التحقق (RadVision Checklist) خطوة بخطوة قبل التوجه للفحص.</li>
+          <li><b>احتياطات السلامة والمئزر الواقي:</b> الجمع بين الإجراءات الوقائية الفعلية مثل ارتداء المئزر الواقي واستعراض بروتوكولات السلامة عبر التطبيق.</li>
+          <li><b>منظومة متكاملة:</b> دمج المساعد الذكي، سجل الفحوصات، التحضير للفحص، التنقل الذكي، والسلامة الإشعاعية تحت شعار <i>Smarter Care, Brighter Tomorrow</i>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" role="status" aria-live="polite"><span></span></div>
+
+<script>
+(function () {
+  var SAMPLES = [
+    {
+      key: "mri_question",
+      name: "سؤال عن الرنين (MRI)",
+      text: "مرحباً، أريد أن أفهم ما هو الرنين المغناطيسي (MRI) وهل هو آمن؟ سمعت أنه يعتمد على مغناطيسات قوية وموجات راديو، وأريد الاطمئنان قبل موعد الفحص والتأكد من خطوات السلامة."
+    },
+    {
+      key: "checklist_ready",
+      name: "قائمة التحقق جاهزة",
+      text: "أكملت قائمة التحقق الخاصة بـ RadVision وأنا مستعد للتوجه إلى غرفة الفحص. أريد مراجعة التحضير للفحص والتأكد من أن كل خطواتي صحيحة."
+    },
+    {
+      key: "safety_apron",
+      name: "المئزر الواقي والسلامة",
+      text: "نتوجه الآن إلى غرفة الفحص ونلتزم بكل الاحتياطات الوقائية بما في ذلك ارتداء المئزر الواقي، وأريد استعراض بروتوكولات السلامة التفصيلية للفحص عبر تطبيق RadVision AI."
+    },
+    {
+      key: "full_journey",
+      name: "رحلة الفحص الكاملة",
+      text: "لدي فحص أشعة اليوم وأحتاج إلى المساعد الذكي للإجابة عن أسئلتي، ومراجعة سجل الفحوصات السابق، والتحضير للفحص، والتنقل الذكي داخل المستشفى، والاطمئنان على السلامة الإشعاعية."
+    }
+  ];
+
+  var EXAMPLE = {
+    isReport: true,
+    studyType: "استفسار عن الرنين المغناطيسي والسلامة",
+    overall: "minor",
+    score: 82,
+    pillars: { nutrition: 85, activity: 78, recovery: 84 },
+    headline: "فهمك لآلية الرنين المغناطيسي واهتمامك بالسلامة يمنحانك وضوحاً واطمئناناً أكبر قبل الفحص.",
+    summary: "يعتمد فحص الرنين المغناطيسي (MRI) على مغناطيسات قوية وموجات راديو لتصوير الأنسجة بوضوح. الجمع بين معرفة آلية الفحص، إتمام قائمة التحقق، والالتزام ببروتوكولات السلامة وارتداء المئزر الواقي عند الحاجة يجعل تجربة الفحص أكثر أماناً وسلاسة.",
+    findings: [
+      {
+        quote: "ما هو الرنين المغناطيسي (MRI) وهل هو آمن؟",
+        plain: "تساؤل مباشر حول ماهية فحص MRI ومستوى أمانه.",
+        meaning: "فهم كيفية عمل الفحص يقلل التوتر ويساعدك على الالتزام بالتعليمات بهدوء داخل غرفة الأشعة.",
+        level: "normal"
+      },
+      {
+        quote: "يعتمد على مغناطيسات قوية وموجات راديو",
+        plain: "الاعتماد على المجال المغناطيسي القوي وموجات الراديو.",
+        meaning: "يستلزم ذلك الدقة في إخلاء أي متعلقات أو معادن غير متوافقة قبل الدخول والالتزام بإرشادات السلامة.",
+        level: "note"
+      },
+      {
+        quote: "الاطمئنان قبل موعد الفحص والتأكد من خطوات السلامة",
+        plain: "التحقق المسبق من إجراءات السلامة والاستعداد.",
+        meaning: "مراجعة البروتوكولات وقائمة التحقق مسبقاً تضمن جاهزيتك الكاملة قبل التوجه إلى غرفة الفحص.",
+        level: "normal"
+      }
+    ],
+    glossary: [
+      { term: "الرنين المغناطيسي (MRI)", plain: "تقنية تصوير طبي تعتمد على مغناطيسات قوية وموجات راديو لإنتاج صور تفصيلية دون الاعتماد على الأشعة السينية المؤينة." },
+      { term: "قائمة التحقق (Checklist)", plain: "قائمة خطوات منظمة للتأكد من إتمام متطلبات الاستعداد والسلامة قبل بدء فحص الأشعة." },
+      { term: "المئزر الواقي (Protective Apron)", plain: "وسيلة حماية وقائية تُستخدم وفق بروتوكولات السلامة لحماية الجسم أثناء الإجراءات الإشعاعية المعنية." },
+      { term: "السلامة الإشعاعية (Radiation Safety)", plain: "مجموعة الإجراءات والضوابط الوقائية التي تضمن أعلى درجات الأمان للمريض والفريق الطبي." }
+    ],
+    questions: [
+      "هل أبلغت الفريق الطبي بأي أجهزة طبية أو شرائح أو معادن موجودة في الجسم؟",
+      "هل أنهيت جميع بنود قائمة التحقق الخاصة بالتحضير للفحص قبل التوجه للغرفة؟",
+      "ما هي بروتوكولات السلامة والتعليمات الخاصة بنوع الفحص المطلوب لي اليوم؟",
+      "هل أحتاج إلى مراجعة سجل الفحوصات السابق أو مسار التنقل داخل المستشفى؟"
+    ],
+    nextSteps: [
+      "أكمل جميع بنود قائمة التحقق (RadVision Checklist) وتأكد من جاهزيتك قبل دخول غرفة الفحص.",
+      "التزم بالاحتياطات الوقائية—مثل ارتداء المئزر الواقي عند التوجيه به—واطّلع على بروتوكولات السلامة عبر التطبيق.",
+      "استعن بالمساعد الذكي وسجل الفحوصات والتنقل الذكي داخل المستشفى لرحلة فحص منظمة ومطمئنة."
+    ]
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var taEl = $("report"), hlEl = $("hl"), resEl = $("result");
+  var state = { analyzedText: SAMPLES[0].text, current: EXAMPLE, isExample: true, turns: [], busy: false, ctl: null, chatCtl: null };
+
+  function h(tag, props, kids) {
+    var e = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      var v = props[k];
+      if (k === "class") e.className = v;
+      else if (k === "text") e.textContent = v;
+      else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    });
+    (kids || []).forEach(function (c) {
+      if (c == null || c === false) return;
+      e.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return e;
+  }
+
+  function toast(msg) {
+    var t = $("toast");
+    t.firstElementChild.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
+  function copyText(text, label) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? (label || "اتنسخ بنجاح") : "ظلّل النص وانسخه يدويًا");
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { toast(label || "اتنسخ بنجاح"); }, fallback);
+    } catch (e) { fallback(); }
+  }
+
+  function buildShareText() {
+    var cur = state.current || EXAMPLE;
+    var lines = [
+      "🩺 RadVision AI — رفيقك الذكي للأشعة (Smarter Care, Brighter Tomorrow)",
+      "مؤشر الوضوح والجاهزية: " + cur.score + "% (" + (cur.studyType || "دليل الأشعة والسلامة") + ")",
+      "الخلاصة: " + cur.headline
+    ];
+    if (cur.nextSteps && cur.nextSteps.length) {
+      lines.push("خطوات عملية مقترحة:");
+      cur.nextSteps.slice(0, 3).forEach(function (s) { lines.push("• " + s); });
+    }
+    return lines.join("\n");
+  }
+
+  function updateShareLinks() {
+    var txt = encodeURIComponent(buildShareText());
+    var wa = $("share-wa-link");
+    var tg = $("share-tg-link");
+    if (wa) wa.href = "https://wa.me/?text=" + txt;
+    if (tg) tg.href = "https://t.me/share/url?url=&text=" + txt;
+  }
+
+  function showErr(msg) { var e = $("err"); e.textContent = msg || ""; e.hidden = !msg; }
+
+  function copyFor(code) {
+    var m = {
+      not_granted: "الصفحة مش مسموح لها تستخدم الذكاء الاصطناعي حالياً. اسمح بكده وجرّب تاني.",
+      sampling_disabled: "الخدمة مش متاحة على الحساب ده.",
+      rate_limited: "الطلبات كتير في وقت قصير. استنى شوية وجرّب تاني.",
+      prompt_too_large: "النص طويل جدًا. اختصر التفاصيل شوية وجرّب تاني.",
+      refused: "مقدرتش أحلل النص ده. اكتب أسئلة أو تفاصيل عن فحص الأشعة والاستعداد له.",
+      session_expired: "سجّل دخول تاني وجرّب."
+    };
+    return m[code] || "حصلت مشكلة وإحنا بنحلل سؤالك. جرّب تاني أو استكشف السيناريوهات الجاهزة.";
+  }
+
+  function getSample() {
+    if (!window.claude || typeof window.claude.use !== "function") return Promise.resolve(null);
+    return window.claude.use("sample");
+  }
+
+  var LANG = {
+    eg: "simple, reassuring, clear Egyptian Arabic (warm and easy to understand)",
+    msa: "simple Modern Standard Arabic (clear, reassuring, and easy to follow)",
+    en: "plain, reassuring English at a clear everyday reading level"
+  };
+
+  var OVERALL = {
+    normal: "جاهز ومطمئن تماماً",
+    minor: "واضح ويحتاج تأكيد بسيط",
+    follow_up: "يستحق مراجعة الاستعداد والسلامة",
+    urgent: "يحتاج تحقق فوري قبل الفحص"
+  };
+
+  var LEVEL = {
+    normal: "نقطة مطمئنة",
+    note: "توضيح مهم",
+    attention: "تنبيه سلامة"
+  };
+
+  function buildPrompt(text, lang) {
+    return [
+      "You are RadVision AI, a supportive diagnostic radiology patient educator and safety companion.",
+      "Analyze the patient's questions, scan preparation status, or radiation/MRI safety notes.",
+      "Write all explanatory text in: " + LANG[lang] + ". Keep quoted phrases copied exactly from the user's text.",
+      "",
+      "Rules:",
+      "- Analyze only what the user shared. Never diagnose medical conditions or prescribe medications.",
+      "- Focus on clear radiology explanations (such as MRI using powerful magnets and radio waves), scan preparation checklists, protective aprons, safety protocols, scan history, and hospital navigation.",
+      "- Estimate realistic scores (0-100) for overall readiness/clarity, preparation, and safety.",
+      "- If the text is completely unrelated to radiology, medical scans, or patient preparation, reply with {\"isReport\": false, \"message\": \"<one short sentence in the chosen language>\"}.",
+      "",
+      "Reply with only one JSON object, no other text, in this shape:",
+      "{",
+      "  \"isReport\": true,",
+      "  \"studyType\": \"short label describing the scan or readiness topic\",",
+      "  \"overall\": \"normal\" | \"minor\" | \"follow_up\" | \"urgent\",",
+      "  \"score\": 80,",
+      "  \"pillars\": { \"nutrition\": 80, \"activity\": 75, \"recovery\": 85 },",
+      "  \"headline\": \"one reassuring sentence summarizing the answer and readiness\",",
+      "  \"summary\": \"2-4 sentences explaining the scan concept, preparation, and safety protocols clearly\",",
+      "  \"findings\": [ { \"quote\": \"exact short phrase copied from user text\", \"plain\": \"what this point covers\", \"meaning\": \"reassuring explanation or safety context\", \"level\": \"normal\" | \"note\" | \"attention\" } ],",
+      "  \"glossary\": [ { \"term\": \"radiology or safety term\", \"plain\": \"simple explanation\" } ],",
+      "  \"questions\": [ \"3-4 helpful questions for the care team or checklist\" ],",
+      "  \"nextSteps\": [ \"3-4 practical steps before and during the scan\" ]",
+      "}",
+      "Cover the key points mentioned in order. Keep each quote short and copied verbatim.",
+      "",
+      "USER INPUT:",
+      "\"\"\"",
+      text,
+      "\"\"\""
+    ].join("\n");
+  }
+
+  function clean(res) {
+    var ok = { normal: 1, minor: 1, follow_up: 1, urgent: 1 };
+    var lv = { normal: 1, note: 1, attention: 1 };
+    var arr = function (a) { return Array.isArray(a) ? a : []; };
+    var s = function (v) { return typeof v === "string" ? v : ""; };
+    var num = function (v, def) { var n = Number(v); return isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : def; };
+    var p = res && res.pillars ? res.pillars : {};
+    return {
+      isReport: res && res.isReport !== false,
+      message: s(res && res.message),
+      studyType: s(res.studyType),
+      overall: ok[res.overall] ? res.overall : "minor",
+      score: num(res && res.score, 80),
+      pillars: {
+        nutrition: num(p.nutrition, 82),
+        activity: num(p.activity, 78),
+        recovery: num(p.recovery, 84)
+      },
+      headline: s(res.headline),
+      summary: s(res.summary),
+      findings: arr(res.findings).map(function (f) {
+        return { quote: s(f && f.quote), plain: s(f && f.plain), meaning: s(f && f.meaning), level: lv[f && f.level] ? f.level : "note" };
+      }).filter(function (f) { return f.plain; }),
+      glossary: arr(res.glossary).map(function (g) { return { term: s(g && g.term), plain: s(g && g.plain) }; }).filter(function (g) { return g.term && g.plain; }),
+      questions: arr(res.questions).map(s).filter(Boolean),
+      nextSteps: arr(res.nextSteps).map(s).filter(Boolean)
+    };
+  }
+
+  function lightUp(i, on) {
+    var m = hlEl.querySelector('[data-i="' + i + '"]');
+    var f = resEl.querySelector('.finding[data-i="' + i + '"]');
+    if (m) m.classList.toggle("on", on);
+    if (f) f.classList.toggle("on", on);
+  }
+
+  function showHighlighted(text, findings) {
+    var lower = text.toLowerCase(), ranges = [];
+    findings.forEach(function (f, i) {
+      if (!f.quote) return;
+      var idx = lower.indexOf(f.quote.toLowerCase());
+      if (idx < 0) return;
+      var end = idx + f.quote.length;
+      var clash = ranges.some(function (r) { return idx < r.end && end > r.start; });
+      if (!clash) ranges.push({ start: idx, end: end, i: i });
+    });
+    ranges.sort(function (a, b) { return a.start - b.start; });
+    hlEl.textContent = "";
+    var pos = 0;
+    ranges.forEach(function (r) {
+      if (r.start > pos) hlEl.appendChild(document.createTextNode(text.slice(pos, r.start)));
+      var m = h("span", { class: "mark l-" + findings[r.i].level, "data-i": String(r.i), tabindex: "0", role: "button", "aria-label": "اعرض توضيح هذه النقطة" }, [text.slice(r.start, r.end)]);
+      m.addEventListener("mouseenter", function () { lightUp(r.i, true); });
+      m.addEventListener("mouseleave", function () { lightUp(r.i, false); });
+      m.addEventListener("focus", function () { lightUp(r.i, true); });
+      m.addEventListener("blur", function () { lightUp(r.i, false); });
+      m.addEventListener("click", function () {
+        var f = resEl.querySelector('.finding[data-i="' + r.i + '"]');
+        if (f) { f.scrollIntoView({ behavior: "smooth", block: "center" }); lightUp(r.i, true); setTimeout(function () { lightUp(r.i, false); }, 1600); }
+      });
+      hlEl.appendChild(m);
+      pos = r.end;
+    });
+    if (pos < text.length) hlEl.appendChild(document.createTextNode(text.slice(pos)));
+    taEl.hidden = true; hlEl.hidden = false; $("edit-btn").hidden = false;
+  }
+
+  function showEditor() {
+    hlEl.hidden = true; taEl.hidden = false; $("edit-btn").hidden = true; taEl.focus();
+  }
+
+  function section(title, node, extra) {
+    return h("section", { class: "sec panel" }, [
+      extra ? h("div", { class: "row" }, [h("h3", { text: title }), extra]) : h("h3", { text: title }),
+      node
+    ]);
+  }
+
+  function pillarNode(label, pct) {
+    return h("div", { class: "pillar" }, [
+      h("div", { class: "pillar-head" }, [
+        h("span", { text: label }),
+        h("span", { text: pct + "%" })
+      ]),
+      h("div", { class: "pillar-bar" }, [
+        h("div", { class: "pillar-fill", style: "width:" + pct + "%" })
+      ])
+    ]);
+  }
+
+  function renderResult(res, isExample) {
+    resEl.textContent = "";
+    resEl.className = "result";
+    var body = h("div", { class: "body", style: "display:flex;flex-direction:column;gap:16px" });
+
+    var top = h("section", { class: "panel overall" }, [
+      h("div", { class: "overall-grid" }, [
+        h("div", { class: "overall-text" }, [
+          isExample ? h("span", { class: "example-tag", text: "مثال توضيحي لرحلة الفحص مع RadVision AI" }) : null,
+          h("span", { class: "badge b-" + res.overall, text: OVERALL[res.overall] }),
+          h("p", { class: "headline", dir: "auto", text: res.headline }),
+          h("p", { class: "summary", dir: "auto", text: res.summary }),
+          res.studyType ? h("span", { class: "study", dir: "auto", text: "المحور: " + res.studyType }) : null
+        ]),
+        h("div", { class: "score-box" }, [
+          h("div", { class: "score-ring", style: "--pct:" + res.score }, [
+            h("span", { text: res.score + "%" })
+          ]),
+          h("span", { class: "score-label", text: "مؤشر الوضوح والأمان" })
+        ])
+      ]),
+      h("div", { class: "pillars" }, [
+        pillarNode("🤖 وضوح الفحص", res.pillars.nutrition),
+        pillarNode("✅ قائمة التحقق", res.pillars.activity),
+        pillarNode("🛡️ بروتوكول السلامة", res.pillars.recovery)
+      ])
+    ]);
+    body.appendChild(top);
+
+    if (res.findings.length) {
+      var ul = h("ul", { class: "findings" });
+      res.findings.forEach(function (f, i) {
+        var li = h("li", { class: "finding", "data-i": String(i), tabindex: "0" }, [
+          h("span", { class: "f-level f-" + f.level, text: LEVEL[f.level] }),
+          h("div", { class: "f-body" }, [
+            f.quote ? h("p", { class: "quote", dir: "auto", text: f.quote }) : null,
+            h("p", { class: "plain", dir: "auto", text: f.plain }),
+            f.meaning ? h("p", { class: "meaning", dir: "auto", text: f.meaning }) : null
+          ])
+        ]);
+        li.addEventListener("mouseenter", function () { lightUp(i, true); });
+        li.addEventListener("mouseleave", function () { lightUp(i, false); });
+        li.addEventListener("focus", function () { lightUp(i, true); });
+        li.addEventListener("blur", function () { lightUp(i, false); });
+        ul.appendChild(li);
+      });
+      body.appendChild(section("قراءة تفصيلية في استفساراتك واستعدادك", ul));
+    }
+    if (res.glossary.length) {
+      var dl = h("dl", { class: "gloss" });
+      res.glossary.forEach(function (g) {
+        dl.appendChild(h("div", null, [h("dt", { dir: "auto", text: g.term }), h("dd", { dir: "auto", text: g.plain })]));
+      });
+      body.appendChild(section("مصطلحات الأشعة والسلامة ببساطة", dl));
+    }
+    if (res.questions.length) {
+      var ol = h("ul", { class: "qs" });
+      res.questions.forEach(function (q) { ol.appendChild(h("li", { dir: "auto", text: q })); });
+      body.appendChild(section("أسئلة للتحقق أو لمناقشتها مع فريق الأشعة", ol));
+    }
+    if (res.nextSteps.length) {
+      var st = h("ul", { class: "steps" });
+      res.nextSteps.forEach(function (q) { st.appendChild(h("li", { dir: "auto", text: q })); });
+      var cp = h("button", { class: "btn small", type: "button", text: "نسخ خطوات الاستعداد" });
+      cp.addEventListener("click", function () { copyText(res.nextSteps.join("\n"), "اتنسخت خطوات الاستعداد"); });
+      body.appendChild(section("خطوات عملية قبل التوجه إلى غرفة الفحص", st, cp));
+    }
+    body.appendChild(chatPanel());
+    resEl.appendChild(body);
+    state.current = res; state.isExample = isExample;
+    updateShareLinks();
+    showHighlighted(state.analyzedText, res.findings);
+    syncStale();
+  }
+
+  function renderBubbles() {
+    var box = $("bubbles");
+    if (!box) return;
+    box.textContent = "";
+    state.turns.forEach(function (t) {
+      box.appendChild(h("div", { class: "bub " + (t.role === "user" ? "me" : "ai"), dir: "auto", text: t.content }));
+    });
+  }
+
+  function chatPanel() {
+    var input = h("input", { id: "q", type: "text", placeholder: "اسأل عن الرنين المغناطيسي، التحضير للفحص، أو المئزر الواقي...", "aria-label": "سؤال حول الأشعة والسلامة", autocomplete: "off" });
+    var send = h("button", { class: "btn primary", id: "send", type: "button", text: "اسأل" });
+    var stop = h("button", { class: "btn", id: "cstop", type: "button", text: "إيقاف", hidden: "" });
+    var chips = h("div", { class: "samples" }, ["ما هو الرنين المغناطيسي وهل هو آمن؟", "إيه أهمية المئزر الواقي وبروتوكولات السلامة؟", "إزاي أتأكد إن قائمة التحقق مكتملة؟"].map(function (q) {
+      var c = h("button", { class: "chip", type: "button", text: q });
+      c.addEventListener("click", function () { input.value = q; ask(); });
+      return c;
+    }));
+    send.addEventListener("click", ask);
+    stop.addEventListener("click", function () { if (state.chatCtl) state.chatCtl.abort(); });
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ask(); } });
+    var wrap = h("div", { class: "chat" }, [chips, h("div", { class: "bubbles", id: "bubbles" }), h("div", { class: "ask" }, [input, send, stop]), h("p", { class: "msg", id: "cerr", hidden: "" })]);
+    var sec = section("مساعد RadVision AI التفاعلي", wrap);
+    setTimeout(renderBubbles, 0);
+    return sec;
+  }
+
+  function ask() {
+    var input = $("q");
+    var q = input.value.trim();
+    if (!q || state.chatBusy) return;
+    var cerr = $("cerr"); cerr.hidden = true;
+    getSample().then(function (sample) {
+      if (!sample) { cerr.textContent = "المحادثة التفاعلية تتطلب تشغيل الصفحة داخل بيئة تدعم الذكاء الاصطناعي."; cerr.hidden = false; return; }
+      state.chatBusy = true;
+      input.value = "";
+      state.turns.push({ role: "user", content: q });
+      var reply = { role: "assistant", content: "..." };
+      state.turns.push(reply);
+      renderBubbles();
+      $("send").disabled = true; $("cstop").hidden = false;
+      var rules = "You are RadVision AI, answering follow-up questions about diagnostic radiology, MRI safety, scan preparation checklists, protective aprons, radiation safety protocols, scan history, and hospital navigation in the same language and tone the user writes in (default: warm Egyptian Arabic). Never diagnose or prescribe medications. Keep answers under 120 words.\n\nUSER CONTEXT:\n\"\"\"\n" + state.analyzedText + "\n\"\"\"\n\nSUMMARY: " + (state.current.headline || "") + " " + (state.current.summary || "");
+      var hist = state.turns.slice(0, -1).slice(-9);
+      var ctl = new AbortController(); state.chatCtl = ctl;
+      sample([{ role: "user", content: rules }].concat(hist), {
+        cache: false, modelTier: "quick", signal: ctl.signal,
+        onText: function (u) { reply.content = u.text; renderBubbles(); }
+      }).then(function (r) { reply.content = r.text; }, function (e) {
+        if (e && e.text) { reply.content = e.text; }
+        else { state.turns.splice(state.turns.indexOf(reply), 1); state.turns.splice(state.turns.length - 1, 1); }
+        if (!e || e.code !== "cancelled") { cerr.textContent = copyFor(e && e.code); cerr.hidden = false; }
+      }).then(function () {
+        state.chatBusy = false; state.chatCtl = null;
+        var s = $("send"); if (s) s.disabled = false;
+        var c = $("cstop"); if (c) c.hidden = true;
+        renderBubbles();
+      });
+    });
+  }
+
+  function syncStale() {
+    var stale = taEl.value.trim() !== state.analyzedText.trim();
+    resEl.classList.toggle("stale", stale);
+    var old = resEl.querySelector(".stale-note");
+    if (stale && !old && resEl.firstChild) {
+      resEl.insertBefore(h("div", { class: "stale-note", text: "التحليل المعروض للنص السابق. اضغط «حلّل وجاوبني» لتحليل التعديلات الجديدة." }), resEl.firstChild);
+    } else if (!stale && old) { old.remove(); }
+  }
+
+  function setBusy(b) {
+    state.busy = b;
+    $("go-btn").disabled = b; $("stop-btn").hidden = !b;
+  }
+
+  function progressView(stage) {
+    resEl.textContent = "";
+    resEl.className = "result";
+    resEl.appendChild(h("section", { class: "panel progress" }, [
+      h("p", { id: "stage", text: stage }),
+      h("div", { class: "skel", style: "width:80%" }), h("div", { class: "skel", style: "width:95%" }),
+      h("div", { class: "skel", style: "width:60%" }), h("div", { class: "skel", style: "width:88%" })
+    ]));
+  }
+
+  function explain() {
+    var text = taEl.value.trim();
+    showErr("");
+    if (text.length < 10) { showErr("اكتب سؤالك أو تفاصيل فحص الأشعة والاستعداد الأول."); return; }
+    var lang = document.querySelector('input[name="lang"]:checked').value;
+    getSample().then(function (sample) {
+      if (!sample) { showErr("التحليل المباشر بالذكاء الاصطناعي مش متاح في المتصفح الحالي؛ تقدر تستعرض السيناريوهات الجاهزة فوق أو تتصفح الدليل المصور وقائمة التحقق."); return; }
+      if (hlEl.hidden === false) showEditor();
+      setBusy(true);
+      progressView("بنراجع سؤالك وخطوات الاستعداد...");
+      var ctl = new AbortController(); state.ctl = ctl;
+      sample.json(buildPrompt(text, lang), {
+        signal: ctl.signal, modelTier: "default",
+        onText: function () { var s = $("stage"); if (s) s.textContent = "بنجهز الشرح وبروتوكولات السلامة..."; }
+      }).then(function (raw) {
+        var res = clean(raw || {});
+        if (!res.isReport) {
+          renderResult(clean(EXAMPLE), true);
+          showErr(res.message || "اكتب تفاصيل عن فحص الأشعة أو الاستعداد له عشان نقدر نجاوبك.");
+          return;
+        }
+        state.analyzedText = text; state.turns = [];
+        renderResult(res, false);
+        resEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, function (e) {
+        renderResult(state.current, state.isExample);
+        if (!e || e.code !== "cancelled") showErr(copyFor(e && e.code));
+      }).then(function () { setBusy(false); state.ctl = null; });
+    });
+  }
+
+  // Share buttons logic
+  $("share-native-btn").addEventListener("click", function () {
+    var shareData = {
+      title: "RadVision AI — رفيقك الذكي للأشعة",
+      text: buildShareText()
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(function () {});
+    } else {
+      copyText(buildShareText(), "اتنسخ نص المشاركة — الصقه في واتساب أو تيليجرام");
+    }
+  });
+
+  $("copy-summary-btn").addEventListener("click", function () {
+    copyText(buildShareText(), "اتنسخ الملخص الجاهز للنشر");
+  });
+
+  $("download-summary-btn").addEventListener("click", function () {
+    var blob = new Blob([buildShareText()], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "ملخص-RadVision-AI-للمشاركة.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast("تم حفظ الملف النصي للمشاركة");
+  });
+
+  // Tabs logic
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab-btn").forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach(function (p) {
+        p.hidden = p.id !== "tab-" + target;
+      });
+    });
+  });
+
+  // Theme Toggle
+  $("theme-toggle").addEventListener("click", function () {
+    var root = document.documentElement;
+    var isDark = root.getAttribute("data-theme") === "dark";
+    root.setAttribute("data-theme", isDark ? "light" : "dark");
+    toast(isDark ? "تم التبديل للمظهر الفاتح" : "تم التبديل للمظهر الداكن");
+  });
+
+  // Readiness Checklist Calculator
+  function updateChecklist() {
+    var boxes = document.querySelectorAll(".chk-item");
+    var total = boxes.length || 1;
+    var checked = 0;
+    boxes.forEach(function (b) { if (b.checked) checked++; });
+    var pct = Math.round((checked / total) * 100);
+    $("chk-pct").textContent = pct + "%";
+    $("chk-count").textContent = checked + " / " + total;
+    $("chk-status").textContent = pct === 100 ? "جاهز للفحص" : (pct >= 60 ? "قيد الاستكمال" : "يحتاج مراجعة");
+  }
+  document.querySelectorAll(".chk-item").forEach(function (b) {
+    b.addEventListener("change", updateChecklist);
+  });
+  updateChecklist();
+
+  // Wire up Samples & Initial View
+  var sbox = $("samples");
+  SAMPLES.forEach(function (s) {
+    var b = h("button", { class: "chip", type: "button", text: s.name });
+    b.addEventListener("click", function () { if (!hlEl.hidden) showEditor(); taEl.value = s.text; showErr(""); syncStale(); });
+    sbox.appendChild(b);
+  });
+  taEl.value = SAMPLES[0].text;
+  taEl.addEventListener("input", syncStale);
+  $("go-btn").addEventListener("click", explain);
+  $("stop-btn").addEventListener("click", function () { if (state.ctl) state.ctl.abort(); });
+  $("edit-btn").addEventListener("click", showEditor);
+  renderResult(clean(EXAMPLE), true);
+  updateShareLinks();
+})();
+</script>
+
+</body>
+</html>

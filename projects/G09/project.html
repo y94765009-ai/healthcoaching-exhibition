@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحضير المريض للأشعة</title>
+<style>
+:root{--main:#0b6e8a;--dark:#084c61;--light:#e8f4f8;--ok:#1b8a4b;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f8fa;color:#1f2d33;line-height:1.7}
+header{background:linear-gradient(135deg,var(--dark),var(--main));color:#fff;text-align:center;padding:28px 16px}
+header h1{margin:0 0 6px;font-size:1.8rem}
+header p{margin:0;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 20px}
+.card{background:#fff;border:2px solid #d3e3ea;border-radius:14px;padding:16px 8px;text-align:center;cursor:pointer;font:inherit;transition:.15s}
+.card:hover{border-color:var(--main)}
+.card.active{background:var(--main);color:#fff;border-color:var(--main)}
+.card .ic{font-size:2rem;display:block}
+.card b{font-size:1.2rem}
+.card small{display:block;opacity:.8}
+.box{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 4px #0001}
+.box h3{margin:0 0 8px;color:var(--dark)}
+.box ul{margin:0;padding-inline-start:22px}
+.tag{display:inline-block;border-radius:20px;padding:2px 12px;font-size:.85rem;color:#fff;margin-inline-start:6px}
+.t-no{background:var(--ok)}.t-yes{background:var(--warn)}
+.note{background:#fff7e6;border:1px solid #f5c26b;border-radius:10px;padding:10px 14px;margin:10px 0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-bottom:1px solid #eef2f4;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:5px;accent-color:var(--ok);flex:none}
+.check label.done span{text-decoration:line-through;color:#7a8a91}
+.bar{height:12px;background:#dde8ec;border-radius:10px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:.3s}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btns button{flex:1;min-width:140px;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:bold;cursor:pointer;color:#fff;background:var(--main)}
+.btns button.sec{background:#5b6b73}
+.disc{font-size:.9rem;color:#4a5a61;text-align:center;padding:14px;border-top:1px solid #d3e3ea;margin-top:20px}
+.hide{display:none}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+@media print{header p,.cards,.btns,.bar,#info,#pct{display:none}body{background:#fff}.box{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<header>
+<h1>🩻 تحضير المريض للأشعة</h1>
+<p>اختار نوع الأشعة وهتعرف تحضّر إيه قبل ما تروح</p>
+</header>
+<main>
+<div class="cards" id="cards"></div>
+<div id="empty" class="box">اختار نوع الأشعة من فوق عشان تظهرلك خطوات التحضير. 👆</div>
+<div id="result" class="hide">
+ <div id="info"></div>
+ <div class="box check" id="checkbox">
+  <h3>✅ قائمة التحضير (Checklist)</h3>
+  <div id="pct">اكتمل <b id="pctn">0</b>%</div>
+  <div class="bar"><i id="barfill"></i></div>
+  <div id="list"></div>
+  <div class="btns">
+   <button onclick="window.print()">🖨️ طباعة</button>
+   <button onclick="saveTxt()">💾 حفظ كملف نصي</button>
+   <button class="sec" onclick="resetList()">↺ مسح العلامات</button>
+  </div>
+ </div>
+</div>
+<div class="disc">⚠️ هذا التطبيق للتوعية فقط وليس بديلاً عن الاستشارة الطبية. اتبع دائماً تعليمات الطبيب أو مركز الأشعة، فالتحضير قد يختلف من مركز لآخر ومن حالة لأخرى.</div>
+</main>
+<script>
+const DATA={
+xray:{name:"أشعة سينية (X-ray)",icon:"🦴",sub:"عظام / صدر",
+ fasting:{need:false,items:["في الغالب لا يلزم صيام.","لو الأشعة بالصبغة (زي أشعة الباريوم على الجهاز الهضمي) المركز هيديك تعليمات خاصة للصيام والتحضير."]},
+ metal:["شيل الإكسسوارات والسلاسل والحلق والساعة والحزام من منطقة الأشعة.","البس هدوم خفيفة من غير سوست أو أزرار معدنية، أو المركز هيدّيك ملابس خاصة.","اذكر لو عندك شرائح أو مسامير جراحية أو أي أجسام معدنية."],
+ preg:["لازم تبلّغ الفني والدكتور لو حامل أو فيه احتمال حمل.","الأشعة السينية بتستخدم إشعاع، فالدكتور يقرر لو هي ضرورية أو فيه بديل زي الموجات فوق الصوتية.","هيتم تغطية البطن بواقي رصاص (Lead apron) عند الحاجة."],
+ contrast:["معظم أشعة X-ray العادية من غير صبغة.","لو مطلوب صبغة أو باريوم، اسأل المركز عن التحضير والحساسية."],
+ extra:["خُد معاك طلب الدكتور والأشعة القديمة للمقارنة.","الفحص سريع، وبيستغرق دقائق، وغالباً من غير ألم."],
+ checklist:["أخدت طلب الدكتور والأشعة القديمة","شلت المعادن والإكسسوارات من المنطقة المطلوبة","لبست هدوم مريحة من غير معادن","بلغت الفني لو فيه حمل أو احتمال حمل","بلغت الفني لو عندي شرائح أو مسامير جراحية","سألت المركز لو الأشعة بصبغة أو باريوم"]},
+ct:{name:"أشعة مقطعية (CT)",icon:"🌀",sub:"بالصبغة أو من غير",
+ fasting:{need:true,items:["لو الأشعة بالصبغة غالباً مطلوب صيام حوالي 4–6 ساعات (حسب تعليمات المركز).","غالباً تقدر تشرب مياه، إلا لو المركز قال غير كده.","لو من غير صبغة، الصيام غالباً مش مطلوب. اتأكد من المركز."]},
+ metal:["شيل المعادن من المنطقة المصوّرة: إكسسوارات، حزام، سوست، حمالة بصلب معدني.","اذكر وجود أي شرائح أو دعامات أو أجهزة طبية في الجسم.","هتتحرك على سرير داخل جهاز دائري مفتوح، المطلوب إنك تثبت."],
+ preg:["لازم تبلّغ لو حامل أو فيه احتمال حمل، لأن الـ CT فيه جرعة إشعاع أعلى من X-ray.","لو بترضّع، اسأل الدكتور قبل الفحص عن أي احتياطات بعد الصبغة."],
+ contrast:["الصبغة (Iodine contrast) بتتحقن في الوريد وممكن تحس بدفء مؤقت.","بلّغ لو عندك حساسية من صبغة أو دواء أو أكل (زي المأكولات البحرية) أو ربو.","غالباً بيتطلب تحليل وظائف الكلى (كرياتينين) قبل الصبغة.","لو عندك سكر أو بتاخد دواء زي الميتفورمين، اسأل الدكتور هل توقفه قبل وبعد الفحص.","اشرب مياه كتير بعد الفحص (إلا لو منعك الدكتور) عشان تساعد الكلى."],
+ extra:["هتاخد تعليمات تحبس نفَسك لثواني أثناء التصوير.","جيب معاك نتايج التحاليل والأشعة القديمة."],
+ checklist:["أخدت طلب الدكتور ونتيجة تحليل وظائف الكلى لو مطلوبة","صمت المدة اللي حددها المركز (لو بصبغة)","شلت المعادن والإكسسوارات","بلغت لو فيه حمل أو رضاعة","بلغت عن أي حساسية من الصبغة أو الأدوية","سألت الدكتور عن أدوية السكر والميتفورمين","هشرب مياه كتير بعد الفحص بعد موافقة الدكتور"]},
+mri:{name:"رنين مغناطيسي (MRI)",icon:"🧲",sub:"مجال مغناطيسي قوي",
+ fasting:{need:false,items:["في الغالب لا يلزم صيام لمعظم الفحوصات.","بعض الفحوصات (زي البطن والحوض أو لو بصبغة) ممكن تحتاج صيام 4–6 ساعات تقريباً. اسأل المركز."]},
+ metal:["الـ MRI بيستخدم مغناطيس قوي جداً: شيل كل المعادن تماماً (ساعة، موبايل، محفظة وكروت، مفاتيح، سماعات، نظارة، دبابيس شعر، أسنان متحركة بمعدن).","ممنوع دخول الأجهزة المعدنية أو الأسطوانات المعدنية (زي أسطوانة الأكسجين) لغرفة الجهاز.","بلّغ بوضوح لو عندك: جهاز تنظيم ضربات القلب (Pacemaker)، قوقعة سمع، دعامات أو مشابك معدنية بالمخ أو الأوعية، شظايا معدنية (من حادث أو شغل)، مضخة أنسولين، أو شرائح جراحية.","ممكن بعض المكياج أو التاتو يحتوي معادن، بلّغ الفني.","اللي عنده pacemaker قديم غالباً مينفعش من غير تقييم خاص."],
+ preg:["بلّغ لو حامل أو فيه احتمال حمل. الفحص من غير صبغة غالباً بيُعتبر أكثر أماناً، لكن القرار للدكتور.","الصبغة (Gadolinium) عادةً بتتجنب في الحمل إلا للضرورة بقرار الدكتور."],
+ contrast:["الصبغة هنا Gadolinium وبتتحقن في الوريد في بعض الحالات.","بلّغ لو عندك مشاكل في الكلى أو حساسية من صبغة.","هتحتاج تحليل وظائف الكلى لو الصبغة مطلوبة."],
+ extra:["الجهاز صوته عالي، هتاخد سدادات أو سماعة للأذن.","الفحص ممكن ياخد 20–60 دقيقة والمطلوب إنك ما تتحركش.","لو عندك خوف من الأماكن الضيقة (Claustrophobia) قول للمركز قبل الفحص، فيه حلول زي المساعدة أو أجهزة أوسع."],
+ checklist:["أخدت طلب الدكتور وأشعة قديمة","شلت كل المعادن والإلكترونيات والكروت","بلغت عن أي pacemaker أو دعامات أو شظايا أو شرائح","بلغت لو فيه حمل أو احتمال حمل","سألت لو الفحص محتاج صيام أو صبغة","لو بصبغة: عملت تحليل وظائف الكلى وبلغت عن الحساسية","بلغت لو عندي claustrophobia (خوف من الأماكن الضيقة)"]}
+};
+const SEC=[["fasting","🍽️ الصيام"],["metal","🔩 المعادن والملابس"],["preg","🤰 الحمل"],["contrast","💉 الصبغة"],["extra","ℹ️ نصائح إضافية"]];
+let cur=null;
+const cards=document.getElementById("cards");
+for(const k in DATA){const d=DATA[k];const b=document.createElement("button");b.className="card";b.id="c_"+k;
+ b.innerHTML=`<span class="ic">${d.icon}</span><b>${d.name}</b><small>${d.sub}</small>`;b.onclick=()=>pick(k);cards.appendChild(b);}
+function li(a){return "<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";}
+function pick(k){
+ cur=k;const d=DATA[k];
+ document.querySelectorAll(".card").forEach(c=>c.classList.toggle("active",c.id=="c_"+k));
+ document.getElementById("empty").classList.add("hide");
+ document.getElementById("result").classList.remove("hide");
+ let h="";
+ for(const [key,title] of SEC){
+  let body,tag="";
+  if(key=="fasting"){tag=`<span class="tag ${d.fasting.need?"t-yes":"t-no"}">${d.fasting.need?"قد يلزم":"غالباً لا يلزم"}</span>`;body=d.fasting.items;}
+  else body=d[key];
+  h+=`<div class="box"><h3>${title}${tag}</h3>${li(body)}</div>`;
+ }
+ h+=`<div class="note">📌 الخطوات دي إرشادات عامة. اسأل مركز الأشعة قبل الموعد بيوم.</div>`;
+ document.getElementById("info").innerHTML=h;
+ renderList();
+}
+const key=()=>"prep_"+cur;
+function state(){try{return JSON.parse(localStorage.getItem(key()))||{}}catch(e){return {}}}
+function renderList(){
+ const s=state();const L=document.getElementById("list");L.innerHTML="";
+ DATA[cur].checklist.forEach((t,i)=>{
+  const l=document.createElement("label");const c=document.createElement("input");c.type="checkbox";c.checked=!!s[i];
+  const sp=document.createElement("span");sp.textContent=t;if(c.checked)l.classList.add("done");
+  c.onchange=()=>{const s2=state();s2[i]=c.checked;try{localStorage.setItem(key(),JSON.stringify(s2))}catch(e){}l.classList.toggle("done",c.checked);upd();};
+  l.append(c,sp);L.appendChild(l);});
+ upd();
+}
+function upd(){const cs=document.querySelectorAll("#list input");const n=[...cs].filter(c=>c.checked).length;
+ const p=Math.round(n*100/cs.length);document.getElementById("pctn").textContent=p;document.getElementById("barfill").style.width=p+"%";}
+function resetList(){try{localStorage.removeItem(key())}catch(e){}renderList();}
+function saveTxt(){
+ const d=DATA[cur];let t="قائمة التحضير: "+d.name+"\n\n";
+ document.querySelectorAll("#list label").forEach((l,i)=>{t+=(l.querySelector("input").checked?"[x] ":"[ ] ")+d.checklist[i]+"\n";});
+ t+="\nللتوعية فقط وليس بديلاً عن الاستشارة الطبية.\n";
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/plain;charset=utf-8"}));
+ a.download="checklist-"+cur+".txt";a.click();
+}
+</script>
+</body>
+</html>

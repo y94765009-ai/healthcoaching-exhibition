@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية الأخصائي | منصة التأهيل والتدريب التفاعلية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal for clean Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        emerald: {
+                            50: '#ecfdf5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-emerald-500 flex items-center justify-center text-white font-bold text-xl shadow-md">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-slate-800 text-lg leading-tight">أكاديمية الأخصائي</h1>
+                <p class="text-xs text-slate-500">برنامج التأهيل الذكي</p>
+            </div>
+        </div>
+        <button id="mobile-menu-btn" class="p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+    </header>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden transition-opacity"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 right-0 h-screen w-72 bg-white border-l border-slate-200 z-50 transform translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col justify-between shadow-xl lg:shadow-none">
+        <div>
+            <!-- Logo Section -->
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-emerald-500 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-500/20">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-slate-800 text-lg">أكاديمية الأخصائي</h1>
+                        <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">مسار التأهيل 2026</span>
+                    </div>
+                </div>
+                <button id="close-sidebar-btn" class="lg:hidden text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- User Profile Card -->
+            <div class="p-4 mx-4 mt-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-lg border-2 border-white shadow-sm">
+                    أ.م
+                </div>
+                <div class="overflow-hidden">
+                    <h3 class="font-bold text-slate-800 text-sm truncate" id="user-name-display">أحمد محمود</h3>
+                    <p class="text-xs text-slate-500 truncate">أخصائي خدمة وعلاقات عملاء</p>
+                    <div class="flex items-center gap-1 mt-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span class="text-[11px] font-semibold text-emerald-700" id="user-level-badge">متدرب نشط</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="p-4 space-y-1.5 mt-2">
+                <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all bg-brand-50 text-brand-700">
+                    <i class="fa-solid fa-chart-pie w-5 text-center text-base"></i>
+                    <span>لوحة التحكم والتقدم</span>
+                </button>
+                <button onclick="switchTab('modules')" data-tab="modules" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                    <i class="fa-solid fa-book-open-reader w-5 text-center text-base"></i>
+                    <span>الوحدات التدريبية</span>
+                    <span id="nav-modules-count" class="mr-auto text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">0/5</span>
+                </button>
+                <button onclick="switchTab('scenarios')" data-tab="scenarios" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                    <i class="fa-solid fa-comments w-5 text-center text-base"></i>
+                    <span>محاكاة المواقف العملية</span>
+                    <span class="mr-auto text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full font-bold">تفاعلي</span>
+                </button>
+                <button onclick="switchTab('checklist')" data-tab="checklist" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                    <i class="fa-solid fa-list-check w-5 text-center text-base"></i>
+                    <span>قائمة مهام التأهيل</span>
+                    <span id="nav-tasks-count" class="mr-auto text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">0%</span>
+                </button>
+                <button onclick="switchTab('certificates')" data-tab="certificates" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                    <i class="fa-solid fa-award w-5 text-center text-base"></i>
+                    <span>الشهادات والإنجازات</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Bottom Promo / Reset Progress -->
+        <div class="p-4 border-t border-slate-100 space-y-2">
+            <div class="bg-gradient-to-l from-brand-700 to-brand-900 rounded-2xl p-4 text-white relative overflow-hidden">
+                <i class="fa-solid fa-rocket absolute -left-3 -bottom-3 text-5xl text-white/10"></i>
+                <p class="text-xs text-brand-100 mb-1">نصيحة اليوم للأخصائي</p>
+                <p class="text-xs font-medium leading-relaxed">الاستماع الفعّال هو مفتاح فهم احتياجات العميل قبل تقديم أي حل.</p>
+            </div>
+            <button onclick="openResetModal()" class="w-full py-2 text-xs text-slate-400 hover:text-rose-600 transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>إعادة ضبط بيانات التدريب</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+        
+        <!-- Top Welcome & Quick Actions Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+                <h2 id="page-title" class="text-2xl sm:text-3xl font-extrabold text-slate-800">لوحة التحكم والتقدم</h2>
+                <p id="page-subtitle" class="text-sm text-slate-500 mt-1">مرحباً بك في رحلتك المهنية! تابع تقدمك وأكمل متطلبات التأهيل.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="switchTab('scenarios')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50 transition shadow-sm flex items-center gap-2">
+                    <i class="fa-solid fa-play text-emerald-500"></i>
+                    <span>تدرب على موقف عملي</span>
+                </button>
+                <button onclick="continueLearning()" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 transition shadow-md shadow-brand-600/20 flex items-center gap-2">
+                    <span>متابعة التدريب</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+        <section id="view-dashboard" class="tab-view fade-in space-y-6">
+            <!-- KPI Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Overall Progress -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-semibold text-slate-500">نسبة الإنجاز الكلية</span>
+                        <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+                            <i class="fa-solid fa-chart-line text-lg"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-end gap-2">
+                            <span id="stat-overall-percent" class="text-3xl font-extrabold text-slate-800">0%</span>
+                            <span class="text-xs font-semibold text-emerald-600 mb-1">مستمر في التقدم</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full mt-3 overflow-hidden">
+                            <div id="stat-overall-bar" class="bg-gradient-to-l from-brand-500 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completed Modules -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-semibold text-slate-500">الوحدات المكتملة</span>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <i class="fa-solid fa-circle-check text-lg"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-end gap-2">
+                            <span id="stat-modules-done" class="text-3xl font-extrabold text-slate-800">0</span>
+                            <span class="text-sm font-semibold text-slate-400 mb-1">/ 5 وحدات</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">تشمل الشرح التفاعلي والاختبار</p>
+                    </div>
+                </div>
+
+                <!-- Scenarios Passed -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-semibold text-slate-500">المواقف العملية المجتازة</span>
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                            <i class="fa-solid fa-user-check text-lg"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-end gap-2">
+                            <span id="stat-scenarios-done" class="text-3xl font-extrabold text-slate-800">0</span>
+                            <span class="text-sm font-semibold text-slate-400 mb-1">/ 4 مواقف</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">محاكاة اتخاذ القرار الميداني</p>
+                    </div>
+                </div>
+
+                <!-- Average Quiz Score -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-semibold text-slate-500">متوسط درجات الاختبارات</span>
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                            <i class="fa-solid fa-star text-lg"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-end gap-2">
+                            <span id="stat-avg-score" class="text-3xl font-extrabold text-slate-800">--</span>
+                            <span class="text-xs font-semibold text-slate-400 mb-1">درجة التقييم</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2">الحد الأدنى للاجتياز 70%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Grid: Learning Path & Quick Checklist -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Learning Roadmap (2 columns) -->
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-5">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">خريطة المسار التدريبي</h3>
+                            <p class="text-xs text-slate-500">المهارات الأساسية المطلوبة لاعتماد الأخصائي الجديد</p>
+                        </div>
+                        <button onclick="switchTab('modules')" class="text-sm font-bold text-brand-600 hover:text-brand-700">عرض الكل</button>
+                    </div>
+                    <div id="dashboard-modules-list" class="space-y-3">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Onboarding Tasks Snapshot (1 column) -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800">مهام الأسبوع الأول</h3>
+                                <p class="text-xs text-slate-500">خطوات الاندماج العملي السريع</p>
+                            </div>
+                            <span id="dash-checklist-badge" class="text-xs font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full">0/5</span>
+                        </div>
+                        <div id="dashboard-checklist-preview" class="space-y-2.5">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                    <button onclick="switchTab('checklist')" class="mt-5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+                        إدارة خطة التأهيل الكاملة
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. TRAINING MODULES VIEW ==================== -->
+        <section id="view-modules" class="tab-view hidden fade-in space-y-6">
+            <!-- Category Filter -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="filterModules('all')" class="mod-filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white transition">جميع الوحدات (5)</button>
+                <button onclick="filterModules('completed')" class="mod-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">المكتملة</button>
+                <button onclick="filterModules('pending')" class="mod-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">قيد الدراسة</button>
+            </div>
+
+            <!-- Modules Cards Grid -->
+            <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 3. MODULE LESSON & QUIZ DETAIL VIEW ==================== -->
+        <section id="view-lesson" class="tab-view hidden fade-in">
+            <button onclick="switchTab('modules')" class="mb-4 inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-brand-600 transition">
+                <i class="fa-solid fa-arrow-right"></i>
+                <span>العودة إلى الوحدات التدريبية</span>
+            </button>
+
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Lesson Header Banner -->
+                <div class="bg-gradient-to-l from-brand-700 to-brand-900 p-6 sm:p-8 text-white">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span id="lesson-badge" class="text-xs font-bold bg-white/20 px-3 py-1 rounded-full">الوحدة 1</span>
+                        <span id="lesson-duration" class="text-xs text-brand-100 flex items-center gap-1"><i class="fa-regular fa-clock"></i> 15 دقيقة</span>
+                    </div>
+                    <h2 id="lesson-title" class="text-2xl sm:text-3xl font-extrabold mb-2">عنوان الوحدة</h2>
+                    <p id="lesson-desc" class="text-brand-100 text-sm max-w-3xl">وصف مختصر للوحدة التدريبية وأهدافها.</p>
+                </div>
+
+                <!-- Lesson Content / Quiz Tabs -->
+                <div class="border-b border-slate-200 px-6 flex gap-6 bg-slate-50/50">
+                    <button id="tab-btn-content" onclick="switchLessonSubTab('content')" class="py-4 text-sm font-bold border-b-2 border-brand-600 text-brand-600 transition">
+                        <i class="fa-solid fa-book-open ml-1.5"></i> المحتوى التدريبي التفاعلي
+                    </button>
+                    <button id="tab-btn-quiz" onclick="switchLessonSubTab('quiz')" class="py-4 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition">
+                        <i class="fa-solid fa-clipboard-question ml-1.5"></i> الاختبار القصير والتقييم
+                    </button>
+                </div>
+
+                <!-- Sub-view A: Lesson Content -->
+                <div id="lesson-content-area" class="p-6 sm:p-8 space-y-6">
+                    <!-- Dynamic interactive sections injected here -->
+                </div>
+
+                <!-- Sub-view B: Quiz Area -->
+                <div id="lesson-quiz-area" class="p-6 sm:p-8 hidden">
+                    <!-- Dynamic quiz injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. INTERACTIVE SCENARIOS VIEW ==================== -->
+        <section id="view-scenarios" class="tab-view hidden fade-in space-y-6">
+            <div class="bg-gradient-to-l from-emerald-600 to-brand-700 rounded-3xl p-6 sm:p-8 text-white shadow-md">
+                <div class="max-w-2xl">
+                    <span class="inline-block bg-white/20 text-xs font-bold px-3 py-1 rounded-full mb-3">التدريب العملي بالمحاكاة</span>
+                    <h3 class="text-2xl font-extrabold mb-2">كيف ستتصرف في المواقف الحقيقية؟</h3>
+                    <p class="text-sm text-emerald-50 leading-relaxed">اختر أحد السيناريوهات الواقعية التي تواجه الأخصائي يومياً، واتخذ القرار الأنسب للحصول على تقييم فوري وتوجيه مهني.</p>
+                </div>
+            </div>
+
+            <!-- Scenario Selector Cards -->
+            <div id="scenarios-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Active Scenario Simulator Box -->
+            <div id="scenario-simulator-box" class="hidden bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-amber-600">محاكاة موقف عملي</span>
+                            <h4 id="sim-title" class="text-lg font-extrabold text-slate-800">عنوان الموقف</h4>
+                        </div>
+                    </div>
+                    <button onclick="closeSimulator()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200">
+                        إغلاق المحاكاة
+                    </button>
+                </div>
+
+                <!-- Situation Context -->
+                <div class="bg-slate-50 border-r-4 border-brand-500 p-5 rounded-2xl mb-6">
+                    <h5 class="text-xs font-bold text-brand-700 uppercase mb-1">تفاصيل الموقف:</h5>
+                    <p id="sim-context" class="text-slate-700 text-base leading-relaxed font-medium"></p>
+                </div>
+
+                <!-- Choices -->
+                <h5 class="text-sm font-bold text-slate-800 mb-3">اختر رد الفعل أو الإجراء الأنسب كأخصائي:</h5>
+                <div id="sim-options" class="space-y-3">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <!-- Immediate Feedback Box -->
+                <div id="sim-feedback" class="hidden mt-6 p-5 rounded-2xl border transition-all">
+                    <div class="flex items-start gap-3">
+                        <div id="sim-feedback-icon" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-lg"></div>
+                        <div>
+                            <h5 id="sim-feedback-title" class="font-extrabold text-base mb-1"></h5>
+                            <p id="sim-feedback-text" class="text-sm leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. ONBOARDING CHECKLIST VIEW ==================== -->
+        <section id="view-checklist" class="tab-view hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6 mb-6">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-800">خطة التأهيل العملي (أول 30 يوماً)</h3>
+                        <p class="text-sm text-slate-500 mt-1">حدد المهام التي أنجزتها مع مشرفك المباشر لضمان جاهزيتك الكاملة للعمل.</p>
+                    </div>
+                    <div class="bg-brand-50 px-5 py-3 rounded-2xl flex items-center gap-4">
+                        <div>
+                            <span class="text-xs text-brand-700 font-semibold block">نسبة إنجاز المهام</span>
+                            <span id="checklist-total-percent" class="text-2xl font-extrabold text-brand-800">0%</span>
+                        </div>
+                        <div class="w-12 h-12 rounded-full border-4 border-brand-200 flex items-center justify-center text-brand-700 font-bold text-sm" id="checklist-fraction">
+                            0/10
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Week 1 -->
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-sm">1</span>
+                            <h4 class="font-extrabold text-slate-800 text-base">الأسبوع الأول: التأسيس والتعرف على الأنظمة</h4>
+                        </div>
+                        <div id="checklist-week1" class="space-y-3">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Weeks 2-4 -->
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-sm">2</span>
+                            <h4 class="font-extrabold text-slate-800 text-base">الأسابيع (2 - 4): التطبيق الميداني والاستقلالية</h4>
+                        </div>
+                        <div id="checklist-week2" class="space-y-3">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. CERTIFICATES VIEW ==================== -->
+        <section id="view-certificates" class="tab-view hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-800">شهادة اعتماد الأخصائي المؤهل</h3>
+                        <p class="text-sm text-slate-500 mt-1">أكمل الوحدات التدريبية الخمس واجتز الاختبارات للحصول على شهادتك الرسمية.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="cert-name-input" placeholder="اكتب اسمك كما سيظهر بالشهادة" class="px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-500" value="أحمد محمود">
+                        <button onclick="updateCertName()" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-sm font-bold hover:bg-slate-700 transition">تحديث الاسم</button>
+                    </div>
+                </div>
+
+                <!-- Certificate Preview Frame -->
+                <div id="certificate-card" class="relative border-8 border-double border-brand-200 rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-white via-brand-50/30 to-emerald-50/30 text-center shadow-inner overflow-hidden">
+                    <!-- Lock Overlay if not 100% completed -->
+                    <div id="cert-lock-overlay" class="absolute inset-0 bg-slate-900/75 backdrop-blur-sm z-10 flex flex-col items-center justify-center text-white p-6">
+                        <div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-3xl mb-4 text-amber-400">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h4 class="text-xl font-extrabold mb-2">الشهادة مقفلة حالياً</h4>
+                        <p class="text-sm text-slate-200 max-w-md mb-5" id="cert-lock-reason">يجب إكمال جميع الوحدات التدريبية (5/5) واجتياز اختبارهاتها لفتح الشهادة.</p>
+                        <button onclick="switchTab('modules')" class="px-6 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm transition">
+                            الذهاب لإكمال الوحدات التدريبية
+                        </button>
+                    </div>
+
+                    <!-- Certificate Content -->
+                    <div class="max-w-2xl mx-auto space-y-5">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-brand-600 to-emerald-500 text-white flex items-center justify-center text-3xl shadow-md">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <p class="text-xs font-bold tracking-widest text-brand-700 uppercase">شهادة اجتياز وتأهيل مهني</p>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">تشهد أكاديمية الأخصائي بأن</h2>
+                        <div class="py-2 border-b-2 border-brand-500/30 inline-block px-8">
+                            <span id="cert-holder-name" class="text-2xl sm:text-4xl font-extrabold text-brand-700">أحمد محمود</span>
+                        </div>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            قد أتم بنجاح كافة متطلبات البرنامج التدريبي المكثف لتأهيل الأخصائي الجديد، واجتاز بنجاح الاختبارات النظرية ومحاكاة المواقف العملية المعتمدة.
+                        </p>
+                        <div class="pt-6 flex flex-wrap items-center justify-around gap-6 text-xs text-slate-500 border-t border-slate-200/80">
+                            <div>
+                                <span class="block font-bold text-slate-700">تاريخ الإصدار</span>
+                                <span id="cert-date">2026/12/05</span>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-slate-700">اعتماد الإدارة</span>
+                                <span class="text-emerald-600 font-extrabold">معتمد إلكترونياً ✓</span>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-slate-700">رقم التحقق</span>
+                                <span class="font-mono">SPC-2026-8841</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button id="print-cert-btn" onclick="window.print()" disabled class="px-6 py-3 rounded-xl bg-emerald-600 disabled:bg-slate-300 text-white font-bold text-sm flex items-center gap-2 transition shadow-sm">
+                        <i class="fa-solid fa-print"></i>
+                        <span>طباعة / حفظ الشهادة PDF</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Custom Confirmation Modal for Reset (No confirm() used) -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-800 mb-2">إعادة ضبط التقدم التدريبي؟</h3>
+            <p class="text-sm text-slate-600 mb-6 leading-relaxed">سيؤدي هذا الإجراء إلى مسح جميع الوحدات المكتملة، نتائج الاختبارات، والمهام المحددة لتبدأ التدريب من جديد.</p>
+            <div class="flex items-center justify-end gap-3">
+                <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition">إلغاء</button>
+                <button onclick="confirmResetProgress()" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-700 transition">نعم، ابدأ من جديد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. DATA REPOSITORY (Arabic Training Content) ---
+        const trainingModules = [
+            {
+                id: 1,
+                title: "أساسيات دور الأخصائي وأخلاقيات المهنة",
+                category: "التأسيس",
+                duration: "15 دقيقة",
+                icon: "fa-compass",
+                color: "brand",
+                description: "فهم المسؤوليات الجوهرية للأخصائي الجديد، معايير السرية المهنية، وبناء الثقة منذ اللحظة الأولى.",
+                sections: [
+                    {
+                        heading: "1. الهوية المهنية للأخصائي",
+                        body: "الأخصائي هو حلقة الوصل الأساسية بين المؤسسة والمستفيد. نجاحك يعتمد على الدقة في التشخيص، الهدوء تحت الضغط، والالتزام بالمعايير المعتمدة دون ارتجال.",
+                        keyPoints: [
+                            "الالتزام التام بسرية بيانات الحالات والعملاء وعدم مشاركتها خارج نطاق العمل.",
+                            "الحيادية والموضوعية التامة عند تقييم أي حالة أو طلب.",
+                            "التوثيق الفوري والدقيق لكل إجراء يتم اتخاذه في النظام."
+                        ]
+                    },
+                    {
+                        heading: "2. قواعد الانطباع الأول",
+                        body: "أول 30 ثانية في التعامل تحدد مستوى ارتياح المستفيد وتعاونه معك طوال رحلة الخدمة.",
+                        keyPoints: [
+                            "الترحيب الودود والتعريف بالاسم والصفة الوظيفية بوضوح.",
+                            "الحفاظ على لغة جسد منفتحة ونبرة صوت هادئة ومطمئنة.",
+                            "توضيح الخطوات المتوقعة والوقت الزمني للإجراء بشفافية."
+                        ]
+                    }
+                ],
+                quiz: [
+                    {
+                        q: "ما هو الإجراء الصحيح عند طلب زميل من قسم آخر الاطلاع على ملف حالة ليست من اختصاصه؟",
+                        options: [
+                            "إرسال الملف له فوراً من باب التعاون",
+                            "الاعتذار بلباقة والالتزام بسياسة سرية البيانات والصلاحيات",
+                            "إخباره بالتفاصيل شفهياً فقط دون إرسال الملف"
+                        ],
+                        correct: 1,
+                        explanation: "سرية البيانات قاعدة أساسية؛ لا يُسمح بمشاركة معلومات الحالات إلا وفق الصلاحيات المعتمدة."
+                    },
+                    {
+                        q: "متى يجب على الأخصائي توثيق تفاصيل الجلسة أو المكالمة في النظام؟",
+                        options: [
+                            "في نهاية الأسبوع دفعة واحدة",
+                            "مباشرة بعد انتهاء التعامل لضمان دقة المعلومات",
+                            "فقط في حال وجود شكوى من العميل"
+                        ],
+                        correct: 1,
+                        explanation: "التوثيق الفوري يمنع نسيان التفاصيل الدقيقة ويضمن استمرارية الخدمة إذا تابع الحالة أخصائي آخر."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "مهارات التواصل الفعّال والاستماع النشط",
+                category: "المهارات الشخصية",
+                duration: "20 دقيقة",
+                icon: "fa-comments",
+                color: "emerald",
+                description: "إتقان فنون الإصغاء، طرح الأسئلة المفتوحة، وتجنب سوء الفهم مع مختلف أنماط الشخصيات.",
+                sections: [
+                    {
+                        heading: "1. الاستماع النشط (Active Listening)",
+                        body: "الاستماع النشط يعني التركيز الكامل لفهم الرسالة والمشاعر خلف الكلمات، وليس مجرد انتظار دورك في الحديث.",
+                        keyPoints: [
+                            "عدم مقاطعة المتحدث حتى ينهي فكرته بالكامل.",
+                            "إعادة صياغة ما قاله المستفيد للتأكد من الفهم الصحيح (مثال: 'إذا فهمتك بشكل صحيح، فإن مشكلتك الأساسية هي...').",
+                            "التفاعل اللفظي وغير اللفظي لإظهار الاهتمام."
+                        ]
+                    },
+                    {
+                        heading: "2. الأسئلة المفتوحة مقابل المغلقة",
+                        body: "استخدم الأسئلة المفتوحة (كيف، ماذا، اشرح لي) لجمع المعلومات، والأسئلة المغلقة (نعم/لا) لتأكيد الحقائق.",
+                        keyPoints: [
+                            "تجنب الأسئلة الإيحائية التي توجه المستفيد لإجابة معينة.",
+                            "استخدم لغة بسيطة وخالية من المصطلحات التقنية المعقدة."
+                        ]
+                    }
+                ],
+                quiz: [
+                    {
+                        q: "ما الهدف من تقنية 'إعادة الصياغة' أثناء الحوار؟",
+                        options: [
+                            "إطالة مدة المكالمة",
+                            "تأكيد الفهم الدقيق وإشعار الطرف الآخر بالاهتمام",
+                            "تغيير موضوع النقاش"
+                        ],
+                        correct: 1,
+                        explanation: "إعادة الصياغة تمنع سوء الفهم وتؤكد للمستفيد أنك تستمع له بتركيز."
+                    },
+                    {
+                        q: "أي من الأسئلة التالية يُعد سؤالاً مفتوحاً يساعد في تشخيص الحالة؟",
+                        options: [
+                            "هل المشكلة حدثت اليوم؟",
+                            "كيف أثرت هذه المشكلة على سير عملك اليومي؟",
+                            "هل قمت بإعادة تشغيل النظام؟"
+                        ],
+                        correct: 1,
+                        explanation: "السؤال بـ (كيف) يشجع المستفيد على شرح التفاصيل والسياق الكامل."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "إدارة الحالات وتحديد الأولويات",
+                category: "العمليات",
+                duration: "25 دقيقة",
+                icon: "fa-folder-tree",
+                color: "indigo",
+                description: "منهجية فرز الطلبات، تصنيف درجات الأهمية، ومتابعة الحالات المفتوحة حتى الإغلاق التام.",
+                sections: [
+                    {
+                        heading: "1. مصفوفة تصنيف الأولويات",
+                        body: "ليس كل طلب عاجل هو الأهم. يجب تصنيف الحالات فور استلامها إلى 3 مستويات:",
+                        keyPoints: [
+                            "أولوية قصوى (حرجة): تؤثر على السلامة أو توقف العمل بالكامل (تُعالج فوراً).",
+                            "أولوية متوسطة: تؤثر على جزء من الخدمة ويوجد بديل مؤقت (خلال 4 ساعات).",
+                            "أولوية عادية: استفسارات عامة أو طلبات تحسين (خلال 24 ساعة)."
+                        ]
+                    },
+                    {
+                        heading: "2. دورة حياة الحالة (Case Lifecycle)",
+                        body: "تبدأ الحالة بالاستلام والتصنيف، ثم التحليل والتنفيذ، وتنتهي بالتحقق من رضا المستفيد قبل الإغلاق الرسمي.",
+                        keyPoints: [
+                            "لا تغلق أي تذكرة أو ملف قبل التأكد من حل المشكلة فعلياً.",
+                            "ضع تذكيرات للمتابعة الدورية للحالات المعلقة لدى جهات أخرى."
+                        ]
+                    }
+                ],
+                quiz: [
+                    {
+                        q: "متى يحق للأخصائي إغلاق ملف الحالة في النظام؟",
+                        options: [
+                            "بمجرد إرسال الرد الأولي",
+                            "عند انتهاء وقت الدوام الرسمي",
+                            "بعد تنفيذ الحل والتأكد من زوال المشكلة وتوثيق النتيجة"
+                        ],
+                        correct: 2,
+                        explanation: "الإغلاق المبكر للحالات يسبب تكرار الشكاوى ويضعف مؤشرات الجودة."
+                    },
+                    {
+                        q: "حالة تؤدي إلى توقف النظام الرئيسي لدى العميل بالكامل تُصنف كـ:",
+                        options: [
+                            "أولوية عادية",
+                            "أولوية قصوى (حرجة)",
+                            "مقترح تطوير"
+                        ],
+                        correct: 1,
+                        explanation: "التوقف الكامل للخدمة يقع ضمن الحالات الحرجة التي تتطلب تدخلاً فورياً."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "إجراءات الجودة، السلامة، والتصعيد",
+                category: "الحوكمة والجودة",
+                duration: "15 دقيقة",
+                icon: "fa-shield-halved",
+                color: "amber",
+                description: "متى وكيف تقوم بتصعيد الحالات المعقدة؟ وما هي معايير الجودة التي يتم تقييم أدائك بناءً عليها.",
+                sections: [
+                    {
+                        heading: "1. قواعد التصعيد الذكي (Escalation)",
+                        body: "التصعيد للمستوى الأعلى ليس ضعفاً، بل هو حماية للعميل والمؤسسة عندما تتجاوز الحالة صلاحياتك أو وقتها المحدد.",
+                        keyPoints: [
+                            "صعّد فوراً إذا تضمنت الحالة مخاطر قانونية أو أمنية.",
+                            "عند التصعيد، أرفق ملخصاً واضحاً يضم: المشكلة، ما قمت به من خطوات، وسبب التصعيد."
+                        ]
+                    },
+                    {
+                        heading: "2. معايير تدقيق الجودة (QA)",
+                        body: "يتم تقييم الأخصائي بناءً على: دقة المعلومات، الالتزام بالوقت، جودة التوثيق، وأسلوب التواصل.",
+                        keyPoints: [
+                            "تجنب الوعود غير المؤكدة أو خارج سياسة المؤسسة.",
+                            "راجع ملخص التذكرة لغوياً وتنظيمياً قبل الحفظ."
+                        ]
+                    }
+                ],
+                quiz: [
+                    {
+                        q: "ما أهم عنصر يجب إرفاقه عند تصعيد حالة للمشرف أو الفريق المختص؟",
+                        options: [
+                            "إرسال رقم الحالة فقط دون تفاصيل",
+                            "ملخص واضح للمشكلة والخطوات التي تم تجربتها بالفعل",
+                            "طلب من العميل التواصل مع المشرف بنفسه"
+                        ],
+                        correct: 1,
+                        explanation: "تقديم ملخص كامل يمنع تكرار الأسئلة على العميل ويسرّع حل المشكلة."
+                    },
+                    {
+                        q: "إذا طلب منك عميل استثناءً خارج صلاحياتك، فما التصرف السليم؟",
+                        options: [
+                            "الموافقة لإرضاء العميل",
+                            "الرفض بأسلوب حاد",
+                            "شرح السياسة بلباقة ورفع الطلب للمشرف المختص للبت فيه"
+                        ],
+                        correct: 2,
+                        explanation: "الجمع بين اللباقة والالتزام بالصلاحيات يحافظ على الاحترافية."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "حل المشكلات واتخاذ القرار تحت الضغط",
+                category: "المهارات المتقدمة",
+                duration: "20 دقيقة",
+                icon: "fa-lightbulb",
+                color: "rose",
+                description: "أدوات عملية لتحليل جذور المشكلات، احتواء غضب المستفيدين، وتحويل الأزمات إلى فرص ولاء.",
+                sections: [
+                    {
+                        heading: "1. منهجية احتواء الغضب (HEARD)",
+                        body: "عند التعامل مع مستفيد غاضب، طبق خطوات HEARD الخمس بالترتيب:",
+                        keyPoints: [
+                            "Hear (استمع): دعه يفرغ شحنة غضبه دون مقاطعة.",
+                            "Empathize (تعاطف): أظهر تفهمك لمشاعره ('أتفهم تماماً مدى انزعاجك من هذا التأخير').",
+                            "Apologize (اعتذر): قدم اعتذاراً مهنياً عن التجربة السلبية.",
+                            "Resolve (حل): قدم حلاً عملياً وواضحاً.",
+                            "Diagnose (شخّص): عالج السبب الجذري لمنع التكرار."
+                        ]
+                    }
+                ],
+                quiz: [
+                    {
+                        q: "ما هي الخطوة الأولى عند التعامل مع مستفيد منزعج أو غاضب؟",
+                        options: [
+                            "الدفاع عن المؤسسة وشرح الأعذار",
+                            "الاستماع الكامل دون مقاطعة وإظهار التعاطف",
+                            "تحويله فوراً لقسم آخر"
+                        ],
+                        correct: 1,
+                        explanation: "الاستماع والتعاطف يمتصان 80% من غضب المستفيد ويهيئانه لتقبل الحل."
+                    },
+                    {
+                        q: "لماذا نبحث عن السبب الجذري للمشكلة بعد حلها؟",
+                        options: [
+                            "لمعاقبة الموظف المخطئ",
+                            "لمنع تكرار نفس المشكلة مستقبلاً",
+                            "لزيادة عدد التقارير"
+                        ],
+                        correct: 1,
+                        explanation: "تحليل السبب الجذري يرفع كفاءة النظام ويقلل حجم المشكلات المستقبلية."
+                    }
+                ]
+            }
+        ];
+
+        const scenariosData = [
+            {
+                id: 1,
+                title: "العميل الغاضب بسبب تأخر الخدمة",
+                difficulty: "متوسط",
+                tag: "إدارة الغضب",
+                context: "تواصل معك مستفيد بنبرة غاضبة جداً قائلاً: 'لقد رفعت طلبي منذ 3 أيام ولم يتواصل معي أحد! هذا إهمال غير مقبول وسأقدم شكوى رسمية ضدكم'. عند فحص النظام، وجدت أن الطلب تأخر بسبب نقص في مستند لم يرفقه العميل، لكن لم يتم إشعاره بذلك.",
+                options: [
+                    {
+                        text: "تقول له: 'الخطأ منك لأنك لم ترفق المستند المطلوب، النظام يوضح ذلك بوضوح'.",
+                        score: 0,
+                        isOptimal: false,
+                        feedbackTitle: "رد دفاعي يزيد من حدة التوتر",
+                        feedback: "إلقاء اللوم مباشرة على المستفيد—حتى لو كان مخطئاً—يؤدي لتصعيد الغضب، خاصة وأن فريقنا لم يشعره بالنقص في الوقت المناسب."
+                    },
+                    {
+                        text: "تقول له: 'أتفهم انزعاجك تماماً وأعتذر عن عدم إشعارك مبكراً. راجعت ملفك للتو وتبين أننا نحتاج فقط للمستند (س) لإكمال الإجراء فوراً. سأتابعه معك بنفسي اليوم'.",
+                        score: 100,
+                        isOptimal: true,
+                        feedbackTitle: "تصرف احترافي مثالي! (100%)",
+                        feedback: "لقد طبقت منهجية HEARD بنجاح: تعاطفت مع شعوره، اعتذرت عن تقصير الإشعار، وحددت الخطوة العملية المباشرة لحل المشكلة وتحملت مسؤولية المتابعة."
+                    },
+                    {
+                        text: "تقول له: 'سأقوم بتحويلك لقسم الشكاوى لأن هذا التأخير ليس من مسؤوليتي'.",
+                        score: 20,
+                        isOptimal: false,
+                        feedbackTitle: "تهرب من المسؤولية",
+                        feedback: "تحويل العميل دون محاولة حل مشكلته البسيطة يضيع وقته ويزيد استياءه."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "طلب معلومات حساسة عبر الهاتف",
+                difficulty: "أساسي",
+                tag: "أمن المعلومات",
+                context: "اتصل بك شخص يدّعي أنه مدير أحد العملاء، ويطلب تزويده بتفاصيل الحساب والبيانات المسجلة بشكل عاجل لأنه خارج المكتب ولا يتذكر رقم التحقق السري.",
+                options: [
+                    {
+                        text: "تتعاون معه وتزوده بالبيانات طالما أنه يعرف اسم العميل ورقم الهاتف.",
+                        score: 0,
+                        isOptimal: false,
+                        feedbackTitle: "خطأ أمني جسيم!",
+                        feedback: "هذا يُعرف بالهندسة الاجتماعية. الاسم ورقم الهاتف معلومات عامة ولا تكفي للتحقق من الهوية."
+                    },
+                    {
+                        text: "تعتذر بلباقة وتوضح أن سياسة حماية البيانات تمنع مشاركة أي تفاصيل دون إتمام خطوات التحقق المعتمدة أو التواصل عبر البريد الرسمي المسجل.",
+                        score: 100,
+                        isOptimal: true,
+                        feedbackTitle: "التزام ممتاز بمعايير الحماية! (100%)",
+                        feedback: "حماية بيانات العملاء أولوية قصوى لا استثناء فيها تحت أي ضغط أو استعجال."
+                    },
+                    {
+                        text: "تغلق الخط فوراً دون شرح لأنك تشك بأنه محتال.",
+                        score: 30,
+                        isOptimal: false,
+                        feedbackTitle: "أسلوب غير مهني",
+                        feedback: "حتى عند تطبيق قواعد الأمان الصارمة، يجب الحفاظ على اللباقة وتقديم البديل الرسمي للتحقق."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "تضارب المعلومات بين زميلين",
+                difficulty: "متقدم",
+                tag: "العمل الجماعي والجودة",
+                context: "أثناء مراجعتك لحالة محولة إليك، اكتشفت أن زميلاً سابقاً أعطى المستفيد معلومة غير دقيقة تخالف التحديث الأخير للسياسات، والمستفيد يطالبك بتنفيذ ما وُعد به.",
+                options: [
+                    {
+                        text: "تنتقد زميلك أمام المستفيد وتقول: 'زميلي أخطأ وهو لا يعرف التحديثات الجديدة'.",
+                        score: 0,
+                        isOptimal: false,
+                        feedbackTitle: "يضر بسمعة الفريق والمؤسسة",
+                        feedback: "نحن نمثل كياناً واحداً أمام المستفيد؛ انتقاد الزملاء يفقد العميل الثقة في المؤسسة بأكملها."
+                    },
+                    {
+                        text: "توضح للمستفيد بلباقة التحديث الجديد للسياسة وتأثيره الإيجابي، وتعرض عليه البدائل المتاحة حالياً، ثم ترفع الأمر للمشرف للنظر في إمكانية عمل استثناء لمرة واحدة حفاظاً على مصداقيتنا.",
+                        score: 100,
+                        isOptimal: true,
+                        feedbackTitle: "حل قيادي متوازن! (100%)",
+                        feedback: "حافظت على صورة الفريق، وضحت الحقيقة بشفافية، وصعّدت الحالة للمشرف لدراسة تعويض العميل وفق الصلاحيات."
+                    },
+                    {
+                        text: "تتجاهل التحديث الجديد وتنفذ وعد زميلك دون الرجوع لأحد.",
+                        score: 20,
+                        isOptimal: false,
+                        feedbackTitle: "تجاوز للصلاحيات",
+                        feedback: "تجاوز السياسات المعتمدة دون موافقة المشرف يعرضك للمساءلة الإدارية."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "تراكم المهام في وقت الذروة",
+                difficulty: "متوسط",
+                tag: "إدارة الوقت والأولويات",
+                context: "في ساعة الذروة، لديك 4 مهام متزامنة: (1) حالة حرجة متوقفة تماماً، (2) استفسار روتيني عبر البريد، (3) تقرير أسبوعي يُسلم نهاية اليوم، (4) مكالمة متابعة لعميل تم حل مشكلته.",
+                options: [
+                    {
+                        text: "تبدأ بالاستفسار الروتيني ومكالمة المتابعة لأنهما أسرع في الإنجاز.",
+                        score: 25,
+                        isOptimal: false,
+                        feedbackTitle: "ترتيب أولويات غير صحيح",
+                        feedback: "البدء بالمهام السهلة على حساب الحالات الحرجة يسبب خسائر كبيرة للمستفيدين."
+                    },
+                    {
+                        text: "تبدأ فوراً بالحالة الحرجة المتوقفة (1)، ثم التقرير قبل موعده (3)، ثم الاستفسار (2)، وأخيراً مكالمة المتابعة (4).",
+                        score: 100,
+                        isOptimal: true,
+                        feedbackTitle: "إدارة مثالية للأولويات! (100%)",
+                        feedback: "تعاملت أولاً مع الأثر الأعلى والاستعجال الحقيقي، ثم التزمت بالمواعيد النهائية، ثم المهام الروتينية."
+                    },
+                    {
+                        text: "تعمل على المهام الأربع في نفس الوقت بالتنقل بينها كل دقيقتين.",
+                        score: 10,
+                        isOptimal: false,
+                        feedbackTitle: "تشتت يقلل الجودة",
+                        feedback: "تعدد المهام المتزامن يزيد نسبة الأخطاء ويؤخر إنجاز أي مهمة بالكامل."
+                    }
+                ]
+            }
+        ];
+
+        const checklistItemsData = [
+            { id: "t1", week: 1, title: "تفعيل البريد الإلكتروني المؤسسي وحسابات الأنظمة الداخلية", desc: "التأكد من صلاحيات الدخول لجميع المنصات." },
+            { id: "t2", week: 1, title: "جلسة التعارف مع المشرف المباشر وأعضاء الفريق", desc: "فهم الهيكل التنظيمي وقنوات التواصل." },
+            { id: "t3", week: 1, title: "الاطلاع على دليل السياسات وإجراءات العمل القياسية (SOPs)", desc: "قراءة المرجع الأساسي للعمل." },
+            { id: "t4", week: 1, title: "مرافقة أخصائي خبير (Shadowing) لـ 5 حالات حقيقية", desc: "ملاحظة أسلوب التعامل والتوثيق العملي." },
+            { id: "t5", week: 1, title: "إتمام الوحدات التدريبية الأولى والثانية في المنصة", desc: "اجتياز الاختبارات بنجاح." },
+            { id: "t6", week: 2, title: "استلام أول 10 حالات مستقلة تحت إشراف ومراجعة المشرف", desc: "التطبيق الفعلي مع تلقي التغذية الراجعة." },
+            { id: "t7", week: 2, title: "إتقان استخدام نظام التذاكر والتصنيف الصحيح للأولويات", desc: "تحقيق دقة 100% في التوثيق." },
+            { id: "t8", week: 2, title: "اجتياز جميع مواقف المحاكاة العملية على المنصة", desc: "التدرب على الحالات الصعبة." },
+            { id: "t9", week: 2, title: "جلسة تقييم منتصف الشهر الأول مع مسؤول الجودة", desc: "مراجعة مؤشرات الأداء الأولية." },
+            { id: "t10", week: 2, title: "الحصول على شهادة اعتماد الأخصائي المؤهل", desc: "إتمام كافة متطلبات المسار التدريبي." }
+        ];
+
+        // --- 2. APPLICATION STATE (Persisted in localStorage) ---
+        let appState = {
+            userName: "أحمد محمود",
+            completedModules: [], // array of module IDs
+            quizScores: {},       // { moduleId: percentage }
+            passedScenarios: [],  // array of scenario IDs
+            completedTasks: [],   // array of task IDs
+            currentModuleId: null,
+            moduleFilter: 'all'
+        };
+
+        // Load state safely
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('specialist_onboarding_state_v1');
+                if (saved) {
+                    appState = { ...appState, ...JSON.parse(saved) };
+                }
+            } catch (e) {
+                console.error("Failed to load saved state", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('specialist_onboarding_state_v1', JSON.stringify(appState));
+            } catch (e) {
+                console.error("Failed to save state", e);
+            }
+            updateAllUI();
+        }
+
+        // --- 3. NAVIGATION & UI UPDATES ---
+        function switchTab(tabName) {
+            // Hide all views
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            // Show target view
+            const target = document.getElementById(`view-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            // Update active sidebar button styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName || (tabName === 'lesson' && btn.dataset.tab === 'modules')) {
+                    btn.classList.add('bg-brand-50', 'text-brand-700', 'font-bold');
+                    btn.classList.remove('text-slate-600', 'font-semibold');
+                } else {
+                    btn.classList.remove('bg-brand-50', 'text-brand-700', 'font-bold');
+                    btn.classList.add('text-slate-600', 'font-semibold');
+                }
+            });
+
+            // Update Page Header Titles
+            const titles = {
+                dashboard: ["لوحة التحكم والتقدم", "مرحباً بك في رحلتك المهنية! تابع تقدمك وأكمل متطلبات التأهيل."],
+                modules: ["الوحدات التدريبية التفاعلية", "ادرس المهارات الأساسية واجتز الاختبارات القصيرة لكل وحدة."],
+                lesson: ["دراسة الوحدة التدريبية", "اقرأ المحتوى التفاعلي بتركيز ثم انتقل للاختبار القصير."],
+                scenarios: ["محاكاة المواقف العملية", "اختبر قدرتك على اتخاذ القرار الصحيح في مواقف عمل واقعية."],
+                checklist: ["قائمة مهام التأهيل العملي", "تابع خطواتك العملية خلال الأسابيع الأولى من انضمامك."],
+                certificates: ["الشهادات والإنجازات المهنية", "وثّق نجاحك واحصل على شهادة اعتماد الأخصائي المؤهل."]
+            };
+
+            if (titles[tabName]) {
+                document.getElementById('page-title').textContent = titles[tabName][0];
+                document.getElementById('page-subtitle').textContent = titles[tabName][1];
+            }
+
+            // Close mobile sidebar if open
+            closeMobileSidebar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function continueLearning() {
+            const nextMod = trainingModules.find(m => !appState.completedModules.includes(m.id));
+            if (nextMod) {
+                openLesson(nextMod.id);
+            } else {
+                switchTab('scenarios');
+                showToast("رائع! لقد أتممت جميع الوحدات التدريبية. جرب محاكاة المواقف الآن.", "success");
+            }
+        }
+
+        // --- 4. RENDER FUNCTIONS ---
+        function updateAllUI() {
+            // Update User Name displays
+            document.getElementById('user-name-display').textContent = appState.userName;
+            document.getElementById('cert-holder-name').textContent = appState.userName;
+            document.getElementById('cert-name-input').value = appState.userName;
+
+            // Calculate overall progress
+            const totalItems = trainingModules.length + scenariosData.length + checklistItemsData.length;
+            const completedItems = appState.completedModules.length + appState.passedScenarios.length + appState.completedTasks.length;
+            const overallPercent = Math.round((completedItems / totalItems) * 100);
+
+            // Dashboard KPIs
+            document.getElementById('stat-overall-percent').textContent = `${overallPercent}%`;
+            document.getElementById('stat-overall-bar').style.width = `${overallPercent}%`;
+            document.getElementById('stat-modules-done').textContent = appState.completedModules.length;
+            document.getElementById('stat-scenarios-done').textContent = appState.passedScenarios.length;
+
+            // Sidebar Badges
+            document.getElementById('nav-modules-count').textContent = `${appState.completedModules.length}/${trainingModules.length}`;
+            const taskPercent = Math.round((appState.completedTasks.length / checklistItemsData.length) * 100);
+            document.getElementById('nav-tasks-count').textContent = `${taskPercent}%`;
+
+            // User Level Badge
+            const levelBadge = document.getElementById('user-level-badge');
+            if (overallPercent === 100) {
+                levelBadge.textContent = "أخصائي معتمد ⭐";
+            } else if (overallPercent >= 50) {
+                levelBadge.textContent = "أخصائي متقدم";
+            } else {
+                levelBadge.textContent = "متدرب نشط";
+            }
+
+            // Average Quiz Score
+            const scores = Object.values(appState.quizScores);
+            if (scores.length > 0) {
+                const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+                document.getElementById('stat-avg-score').textContent = `${avg}%`;
+            } else {
+                document.getElementById('stat-avg-score').textContent = "--";
+            }
+
+            renderDashboardModules();
+            renderDashboardChecklist();
+            renderModulesGrid();
+            renderScenariosList();
+            renderFullChecklist();
+            updateCertificateState();
+        }
+
+        function renderDashboardModules() {
+            const container = document.getElementById('dashboard-modules-list');
+            container.innerHTML = trainingModules.map(mod => {
+                const isDone = appState.completedModules.includes(mod.id);
+                const score = appState.quizScores[mod.id];
+                return `
+                    <div onclick="openLesson(${mod.id})" class="group cursor-pointer p-4 rounded-2xl border ${isDone ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200/80 hover:border-brand-300 bg-white'} transition flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl ${isDone ? 'bg-emerald-500 text-white' : 'bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white'} flex items-center justify-center transition">
+                                <i class="fa-solid ${isDone ? 'fa-check' : mod.icon} text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-slate-800 text-sm group-hover:text-brand-700 transition">${mod.title}</h4>
+                                </div>
+                                <div class="flex items-center gap-3 mt-1 text-xs text-slate-500">
+                                    <span><i class="fa-regular fa-clock ml-1"></i>${mod.duration}</span>
+                                    <span>•</span>
+                                    <span>${mod.category}</span>
+                                    ${score !== undefined ? `<span class="text-emerald-600 font-bold">الدرجة: ${score}%</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-bold ${isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600 group-hover:bg-brand-50 group-hover:text-brand-700'} transition shrink-0">
+                            ${isDone ? 'مكتملة' : 'ابدأ الآن'}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderDashboardChecklist() {
+            const container = document.getElementById('dashboard-checklist-preview');
+            const week1Tasks = checklistItemsData.filter(t => t.week === 1);
+            const doneCount = week1Tasks.filter(t => appState.completedTasks.includes(t.id)).length;
+            document.getElementById('dash-checklist-badge').textContent = `${doneCount}/${week1Tasks.length}`;
+
+            container.innerHTML = week1Tasks.map(task => {
+                const checked = appState.completedTasks.includes(task.id);
+                return `
+                    <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 cursor-pointer transition border border-transparent hover:border-slate-100">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTask('${task.id}')" class="mt-1 w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300 cursor-pointer">
+                        <span class="text-xs font-semibold leading-relaxed ${checked ? 'line-through text-slate-400' : 'text-slate-700'}">${task.title}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function filterModules(filter) {
+            appState.moduleFilter = filter;
+            document.querySelectorAll('.mod-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            });
+            event.target.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            event.target.classList.add('bg-brand-600', 'text-white');
+            renderModulesGrid();
+        }
+
+        function renderModulesGrid() {
+            const container = document.getElementById('modules-grid');
+            let filtered = trainingModules;
+            if (appState.moduleFilter === 'completed') {
+                filtered = trainingModules.filter(m => appState.completedModules.includes(m.id));
+            } else if (appState.moduleFilter === 'pending') {
+                filtered = trainingModules.filter(m => !appState.completedModules.includes(m.id));
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200">
+                        <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                        <p class="text-slate-500 font-bold">لا توجد وحدات تدريبية في هذا التصنيف حالياً.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(mod => {
+                const isDone = appState.completedModules.includes(mod.id);
+                const score = appState.quizScores[mod.id];
+                return `
+                    <div class="bg-white rounded-3xl border ${isDone ? 'border-emerald-200' : 'border-slate-200'} p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl ${isDone ? 'bg-emerald-100 text-emerald-600' : 'bg-brand-50 text-brand-600'} flex items-center justify-center text-xl">
+                                    <i class="fa-solid ${mod.icon}"></i>
+                                </div>
+                                ${isDone 
+                                    ? `<span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> مكتملة (${score}%)</span>`
+                                    : `<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">${mod.category}</span>`
+                                }
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-800 mb-2">${mod.title}</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">${mod.description}</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-400"><i class="fa-regular fa-clock ml-1"></i>${mod.duration}</span>
+                            <button onclick="openLesson(${mod.id})" class="px-4 py-2 rounded-xl ${isDone ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-brand-600 hover:bg-brand-700'} text-white text-xs font-bold transition">
+                                ${isDone ? 'مراجعة الوحدة' : 'بدء التدريب'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- 5. LESSON & QUIZ ENGINE ---
+        function openLesson(moduleId) {
+            const mod = trainingModules.find(m => m.id === moduleId);
+            if (!mod) return;
+            appState.currentModuleId = moduleId;
+
+            document.getElementById('lesson-badge').textContent = `الوحدة ${mod.id} • ${mod.category}`;
+            document.getElementById('lesson-duration').innerHTML = `<i class="fa-regular fa-clock"></i> ${mod.duration}`;
+            document.getElementById('lesson-title').textContent = mod.title;
+            document.getElementById('lesson-desc').textContent = mod.description;
+
+            // Render Content Sections
+            const contentArea = document.getElementById('lesson-content-area');
+            contentArea.innerHTML = mod.sections.map(sec => `
+                <div class="bg-slate-50/70 rounded-2xl p-6 border border-slate-200/70">
+                    <h4 class="text-lg font-extrabold text-slate-800 mb-2">${sec.heading}</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">${sec.body}</p>
+                    <div class="bg-white rounded-xl p-4 border border-slate-100 space-y-2.5">
+                        <span class="text-xs font-bold text-brand-700 block mb-1">نقاط تطبيقية هامة:</span>
+                        ${sec.keyPoints.map(pt => `
+                            <div class="flex items-start gap-2.5 text-sm text-slate-700">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
+                                <span>${pt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('') + `
+                <div class="flex justify-end pt-4">
+                    <button onclick="switchLessonSubTab('quiz')" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                        <span>الانتقال إلى الاختبار القصير</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            `;
+
+            // Render Quiz Form
+            renderQuizForModule(mod);
+
+            switchLessonSubTab('content');
+            switchTab('lesson');
+        }
+
+        function switchLessonSubTab(sub) {
+            const contentArea = document.getElementById('lesson-content-area');
+            const quizArea = document.getElementById('lesson-quiz-area');
+            const btnContent = document.getElementById('tab-btn-content');
+            const btnQuiz = document.getElementById('tab-btn-quiz');
+
+            if (sub === 'content') {
+                contentArea.classList.remove('hidden');
+                quizArea.classList.add('hidden');
+                btnContent.classList.add('border-brand-600', 'text-brand-600');
+                btnContent.classList.remove('border-transparent', 'text-slate-500');
+                btnQuiz.classList.remove('border-brand-600', 'text-brand-600');
+                btnQuiz.classList.add('border-transparent', 'text-slate-500');
+            } else {
+                contentArea.classList.add('hidden');
+                quizArea.classList.remove('hidden');
+                btnQuiz.classList.add('border-brand-600', 'text-brand-600');
+                btnQuiz.classList.remove('border-transparent', 'text-slate-500');
+                btnContent.classList.remove('border-brand-600', 'text-brand-600');
+                btnContent.classList.add('border-transparent', 'text-slate-500');
+            }
+        }
+
+        function renderQuizForModule(mod) {
+            const quizArea = document.getElementById('lesson-quiz-area');
+            quizArea.innerHTML = `
+                <div class="max-w-2xl mx-auto space-y-6">
+                    <div class="bg-brand-50 border border-brand-100 rounded-2xl p-4 flex items-center gap-3">
+                        <i class="fa-solid fa-circle-info text-brand-600 text-xl"></i>
+                        <p class="text-xs sm:text-sm text-brand-900 font-medium">أجب عن الأسئلة التالية بدقة. تحتاج إلى اجتياز الاختبار لاعتماد الوحدة في سجلك التدريبي.</p>
+                    </div>
+                    <form id="quiz-form" onsubmit="submitQuiz(event, ${mod.id})" class="space-y-6">
+                        ${mod.quiz.map((item, qIdx) => `
+                            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                                <p class="font-bold text-slate-800 text-base mb-4">${qIdx + 1}. ${item.q}</p>
+                                <div class="space-y-2.5">
+                                    ${item.options.map((opt, oIdx) => `
+                                        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-slate-200 hover:border-brand-400 cursor-pointer transition">
+                                            <input type="radio" name="q_${qIdx}" value="${oIdx}" required class="w-4 h-4 text-brand-600 focus:ring-brand-500">
+                                            <span class="text-sm text-slate-700 font-medium">${opt}</span>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                                <div id="q-feedback-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs font-semibold"></div>
+                            </div>
+                        `).join('')}
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
+                            اعتماد الإجابات وعرض النتيجة
+                        </button>
+                    </form>
+                    <div id="quiz-result-box" class="hidden p-6 rounded-2xl text-center border"></div>
+                </div>
+            `;
+        }
+
+        function submitQuiz(e, moduleId) {
+            e.preventDefault();
+            const mod = trainingModules.find(m => m.id === moduleId);
+            const formData = new FormData(e.target);
+            let correctCount = 0;
+
+            mod.quiz.forEach((item, idx) => {
+                const selected = parseInt(formData.get(`q_${idx}`));
+                const fbEl = document.getElementById(`q-feedback-${idx}`);
+                fbEl.classList.remove('hidden');
+
+                if (selected === item.correct) {
+                    correctCount++;
+                    fbEl.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
+                    fbEl.innerHTML = `<i class="fa-solid fa-check-circle ml-1"></i> إجابة صحيحة! ${item.explanation}`;
+                } else {
+                    fbEl.className = "mt-3 p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200";
+                    fbEl.innerHTML = `<i class="fa-solid fa-circle-xmark ml-1"></i> إجابة غير دقيقة. ${item.explanation}`;
+                }
+            });
+
+            const scorePercent = Math.round((correctCount / mod.quiz.length) * 100);
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+
+            if (scorePercent >= 70) {
+                if (!appState.completedModules.includes(moduleId)) {
+                    appState.completedModules.push(moduleId);
+                }
+                appState.quizScores[moduleId] = scorePercent;
+                saveState();
+
+                resultBox.className = "p-6 rounded-2xl text-center border border-emerald-200 bg-emerald-50 text-emerald-900 space-y-3";
+                resultBox.innerHTML = `
+                    <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h4 class="text-xl font-extrabold">مبارك! اجتزت الوحدة بنجاح (${scorePercent}%)</h4>
+                    <p class="text-sm text-emerald-700">تم تسجيل إنجازك وتحديث نسبة التقدم في لوحة التحكم.</p>
+                    <button onclick="switchTab('modules')" class="mt-2 px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
+                        الانتقال للوحدة التالية
+                    </button>
+                `;
+                showToast(`تم اجتياز "${mod.title}" بنجاح!`, "success");
+            } else {
+                resultBox.className = "p-6 rounded-2xl text-center border border-amber-200 bg-amber-50 text-amber-900 space-y-3";
+                resultBox.innerHTML = `
+                    <h4 class="text-lg font-extrabold">حصلت على ${scorePercent}% (مطلوب 70% للاجتياز)</h4>
+                    <p class="text-sm text-amber-800">راجع الملاحظات أسفل كل سؤال وحاول مرة أخرى.</p>
+                `;
+            }
+        }
+
+        // --- 6. INTERACTIVE SCENARIOS SIMULATOR ---
+        function renderScenariosList() {
+            const container = document.getElementById('scenarios-list');
+            container.innerHTML = scenariosData.map(scen => {
+                const isPassed = appState.passedScenarios.includes(scen.id);
+                return `
+                    <div class="bg-white rounded-3xl border ${isPassed ? 'border-emerald-200' : 'border-slate-200'} p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-50 text-brand-700">${scen.tag}</span>
+                                ${isPassed 
+                                    ? `<span class="text-xs font-bold text-emerald-600 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> تم الاجتياز</span>`
+                                    : `<span class="text-xs font-semibold text-slate-400">المستوى: ${scen.difficulty}</span>`
+                                }
+                            </div>
+                            <h4 class="text-lg font-extrabold text-slate-800 mb-2">${scen.title}</h4>
+                            <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-5">${scen.context}</p>
+                        </div>
+                        <button onclick="startScenario(${scen.id})" class="w-full py-2.5 rounded-xl ${isPassed ? 'bg-slate-100 text-slate-700 hover:bg-slate-200' : 'bg-brand-600 text-white hover:bg-brand-700'} text-xs font-bold transition">
+                            ${isPassed ? 'إعادة خوض الموقف' : 'بدء المحاكاة التفاعلية'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startScenario(scenarioId) {
+            const scen = scenariosData.find(s => s.id === scenarioId);
+            if (!scen) return;
+
+            const box = document.getElementById('scenario-simulator-box');
+            box.classList.remove('hidden');
+            document.getElementById('sim-title').textContent = scen.title;
+            document.getElementById('sim-context').textContent = scen.context;
+
+            const fbBox = document.getElementById('sim-feedback');
+            fbBox.classList.add('hidden');
+
+            const optionsContainer = document.getElementById('sim-options');
+            optionsContainer.innerHTML = scen.options.map((opt, idx) => `
+                <button onclick="evaluateScenarioChoice(${scen.id}, ${idx})" class="sim-choice-btn w-full text-right p-4 rounded-2xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 transition flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <span class="text-sm font-semibold text-slate-700 leading-relaxed">${opt.text}</span>
+                </button>
+            `).join('');
+
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function evaluateScenarioChoice(scenarioId, optionIdx) {
+            const scen = scenariosData.find(s => s.id === scenarioId);
+            const choice = scen.options[optionIdx];
+            const fbBox = document.getElementById('sim-feedback');
+            const fbIcon = document.getElementById('sim-feedback-icon');
+            const fbTitle = document.getElementById('sim-feedback-title');
+            const fbText = document.getElementById('sim-feedback-text');
+
+            fbBox.classList.remove('hidden');
+
+            if (choice.isOptimal) {
+                fbBox.className = "mt-6 p-5 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900 fade-in";
+                fbIcon.className = "w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 text-lg";
+                fbIcon.innerHTML = `<i class="fa-solid fa-check"></i>`;
+
+                if (!appState.passedScenarios.includes(scenarioId)) {
+                    appState.passedScenarios.push(scenarioId);
+                    saveState();
+                    showToast("أحسنت! تم احتساب اجتياز الموقف العملي.", "success");
+                }
+            } else {
+                fbBox.className = "mt-6 p-5 rounded-2xl border border-rose-200 bg-rose-50 text-rose-900 fade-in";
+                fbIcon.className = "w-10 h-10 rounded-full bg-rose-500 text-white flex items-center justify-center shrink-0 text-lg";
+                fbIcon.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+            }
+
+            fbTitle.textContent = choice.feedbackTitle;
+            fbText.textContent = choice.feedback;
+        }
+
+        function closeSimulator() {
+            document.getElementById('scenario-simulator-box').classList.add('hidden');
+        }
+
+        // --- 7. CHECKLIST LOGIC ---
+        function renderFullChecklist() {
+            const w1Container = document.getElementById('checklist-week1');
+            const w2Container = document.getElementById('checklist-week2');
+
+            const doneCount = appState.completedTasks.length;
+            const totalCount = checklistItemsData.length;
+            const percent = Math.round((doneCount / totalCount) * 100);
+
+            document.getElementById('checklist-total-percent').textContent = `${percent}%`;
+            document.getElementById('checklist-fraction').textContent = `${doneCount}/${totalCount}`;
+
+            const renderItem = (task) => {
+                const checked = appState.completedTasks.includes(task.id);
+                return `
+                    <label class="flex items-start gap-3.5 p-4 rounded-2xl border ${checked ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white hover:border-brand-300'} cursor-pointer transition">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTask('${task.id}')" class="mt-1 w-5 h-5 rounded-md text-emerald-600 focus:ring-emerald-500 border-slate-300 cursor-pointer">
+                        <div>
+                            <span class="block text-sm font-bold ${checked ? 'line-through text-slate-400' : 'text-slate-800'}">${task.title}</span>
+                            <span class="block text-xs text-slate-500 mt-1">${task.desc}</span>
+                        </div>
+                    </label>
+                `;
+            };
+
+            w1Container.innerHTML = checklistItemsData.filter(t => t.week === 1).map(renderItem).join('');
+            w2Container.innerHTML = checklistItemsData.filter(t => t.week === 2).map(renderItem).join('');
+        }
+
+        function toggleTask(taskId) {
+            if (appState.completedTasks.includes(taskId)) {
+                appState.completedTasks = appState.completedTasks.filter(id => id !== taskId);
+            } else {
+                appState.completedTasks.push(taskId);
+                showToast("تم تحديث قائمة مهام التأهيل!", "info");
+            }
+            saveState();
+        }
+
+        // --- 8. CERTIFICATE LOGIC ---
+        function updateCertName() {
+            const val = document.getElementById('cert-name-input').value.trim();
+            if (val) {
+                appState.userName = val;
+                saveState();
+                showToast("تم تحديث اسم المتدرب بنجاح.", "success");
+            }
+        }
+
+        function updateCertificateState() {
+            const allModulesDone = appState.completedModules.length === trainingModules.length;
+            const lockOverlay = document.getElementById('cert-lock-overlay');
+            const printBtn = document.getElementById('print-cert-btn');
+
+            if (allModulesDone) {
+                lockOverlay.classList.add('hidden');
+                printBtn.disabled = false;
+            } else {
+                lockOverlay.classList.remove('hidden');
+                printBtn.disabled = true;
+                const remaining = trainingModules.length - appState.completedModules.length;
+                document.getElementById('cert-lock-reason').textContent = `متبقي لك (${remaining}) وحدات تدريبية لإصدار شهادتك المعتمدة.`;
+            }
+        }
+
+        // --- 9. UTILITIES (Sidebar, Toasts, Modal) ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+        function openMobileSidebar() {
+            sidebar.classList.remove('translate-x-full');
+            sidebarOverlay.classList.remove('hidden');
+        }
+
+        function closeMobileSidebar() {
+            sidebar.classList.add('translate-x-full');
+            sidebarOverlay.classList.add('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileSidebar);
+        closeSidebarBtn.addEventListener('click', closeMobileSidebar);
+        sidebarOverlay.addEventListener('click', closeMobileSidebar);
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: "bg-emerald-600 text-white",
+                info: "bg-slate-800 text-white",
+                warning: "bg-amber-600 text-white"
+            };
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 fade-in`;
+            toast.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmResetProgress() {
+            localStorage.removeItem('specialist_onboarding_state_v1');
+            appState = {
+                userName: "أحمد محمود",
+                completedModules: [],
+                quizScores: {},
+                passedScenarios: [],
+                completedTasks: [],
+                currentModuleId: null,
+                moduleFilter: 'all'
+            };
+            closeResetModal();
+            updateAllUI();
+            switchTab('dashboard');
+            showToast("تمت إعادة ضبط جميع بيانات التدريب.", "info");
+        }
+
+        // Initialize App on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateAllUI();
+        });
+    </script>
+</body>
+</html>

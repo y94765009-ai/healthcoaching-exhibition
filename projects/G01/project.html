@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحتي في حياتي | التغذية والنشاط ونمط الحياة الصحي</title>
+<style>
+:root{--bg:#f4f8f5;--paper:#fff;--ink:#19342b;--muted:#61766d;--line:#dce9e0;--green:#237653;--mint:#e4f3e9;--blue:#e8f1fb;--gold:#fff3d9;--rose:#fae9e6;--shadow:0 8px 24px rgba(28,72,49,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:22px 16px 50px}
+header{background:linear-gradient(130deg,#175b42,#3b9568);color:#fff;border-radius:22px;padding:28px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+header:after{content:"🥗";position:absolute;left:26px;top:20px;font-size:64px;opacity:.22}
+.kicker{font-size:.88rem;opacity:.9;margin:0 0 4px}h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.3;margin:0 0 8px}header p{max-width:700px;margin:0;color:#effaf2}
+.notice{background:#fff8e8;border:1px solid #f0dfb9;color:#71521c;border-radius:12px;padding:12px 15px;margin:16px 0;font-size:.92rem}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 12px;position:sticky;top:0;background:var(--bg);z-index:3}
+nav button,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+section.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin:10px 0 16px;box-shadow:var(--shadow)}
+h2{font-size:1.35rem;margin:0 0 10px}h3{font-size:1.05rem;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}
+.tile .emoji{font-size:1.8rem}.tile p{margin:4px 0 0;color:var(--muted);font-size:.94rem}
+.callout{border-radius:13px;padding:14px 16px;margin:12px 0;background:var(--mint)}
+.blue{background:var(--blue)}.gold{background:var(--gold)}.rose{background:var(--rose)}
+ul{padding-right:22px;margin:8px 0}li{margin:4px 0}
+.plate{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:15px auto}
+.plate div{padding:18px 12px;border-radius:14px;text-align:center;font-weight:650;min-height:94px;display:grid;place-content:center}
+.veg{background:#dff1df}.grain{background:#fff0cb}.protein{background:#e4effc}.fruit{background:#f9e4e8}
+.hidden{display:none!important}
+label{display:block;font-weight:600;margin:8px 0 4px}input[type=text],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;background:white;color:var(--ink)}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.check{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.check input{margin-left:8px;accent-color:var(--green)}
+.result{padding:14px;border-radius:12px;background:var(--mint);margin-top:12px;min-height:48px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.day{border:1px solid var(--line);border-radius:12px;text-align:center;padding:9px 4px;background:#fbfdfb}
+.day input{accent-color:var(--green);width:19px;height:19px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:15px}
+.small{font-size:.88rem;color:var(--muted)}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.week{grid-template-columns:repeat(4,1fr)}header:after{font-size:46px;left:12px}.checks{grid-template-columns:1fr}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.plate{gap:7px}.plate div{font-size:.9rem;padding:12px 6px}}
+@media print{nav,.actions,button{display:none!important}body{background:#fff}.panel,header{box-shadow:none;break-inside:avoid}.wrap{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="kicker">دليل تفاعلي للتوعية الصحية</p>
+<h1>صحتي في حياتي 🌿</h1>
+<p>خطوات بسيطة نحو تغذية متوازنة، وحركة منتظمة، ونمط حياة يساعدك على الشعور بالنشاط والعافية.</p>
+</header>
+<div class="notice"><strong>معلومة مهمة:</strong> هذا الدليل للتثقيف العام وليس تشخيصًا أو بديلًا عن نصيحة الطبيب أو أخصائي التغذية. قد تختلف الاحتياجات حسب العمر والحالة الصحية والحمل والأدوية ومستوى النشاط.</div>
+<nav aria-label="أقسام الدليل">
+<button class="active" data-tab="nutrition">🥗 التغذية الصحية</button>
+<button data-tab="activity">🏃 النشاط البدني</button>
+<button data-tab="lifestyle">🌙 نمط الحياة</button>
+<button data-tab="check">✅ قيّم عاداتك</button>
+<button data-tab="plan">📅 خطتي الأسبوعية</button>
+</nav>
+
+<main>
+<section id="nutrition" class="tab panel">
+<h2>🥗 أولًا: التغذية الصحية</h2>
+<p class="sub">التغذية الصحية تعني تناول مجموعة متنوعة من الأطعمة بكميات مناسبة لتزويد الجسم بالطاقة والعناصر الغذائية التي يحتاجها.</p>
+<div class="grid">
+<div class="tile"><div class="emoji">🥦</div><h3>الخضروات والفواكه</h3><p>مصدر للألياف والفيتامينات والمعادن. نوّع الألوان والأنواع خلال الأسبوع.</p></div>
+<div class="tile"><div class="emoji">🌾</div><h3>الحبوب والنشويات</h3><p>تمد الجسم بالطاقة. اختر الحبوب الكاملة مثل الشوفان والخبز الأسمر كلما أمكن.</p></div>
+<div class="tile"><div class="emoji">🥚</div><h3>مصادر البروتين</h3><p>مثل البيض، والبقول، والسمك، والدجاج، واللحوم قليلة الدهون؛ تساعد في بناء الأنسجة وإصلاحها.</p></div>
+<div class="tile"><div class="emoji">🥛</div><h3>الألبان أو بدائلها</h3><p>توفر البروتين والكالسيوم. اختر الأنواع المناسبة لك، ويفضل غير المحلاة.</p></div>
+<div class="tile"><div class="emoji">🥑</div><h3>الدهون الصحية</h3><p>مثل زيت الزيتون والمكسرات والبذور. تناولها باعتدال بدلًا من الدهون المتحولة.</p></div>
+<div class="tile"><div class="emoji">💧</div><h3>الماء</h3><p>اشرب الماء بانتظام، وزد الاهتمام به مع الحر والعرق والنشاط البدني.</p></div>
+</div>
+<div class="callout">
+<h3>🍽️ كيف أرتب طبقي؟</h3>
+<p>يمكن استخدام هذا التقسيم كفكرة عامة لوجبة متوازنة، وليس قاعدة ثابتة لكل شخص:</p>
+<div class="plate">
+<div class="veg">½ الطبق<br>خضروات وفواكه</div>
+<div class="grain">¼ الطبق<br>حبوب كاملة أو نشويات</div>
+<div class="protein">¼ الطبق<br>مصدر بروتين</div>
+<div class="fruit">مع الوجبة<br>ماء، ويمكن إضافة لبن/زبادي أو فاكهة</div>
+</div>
+</div>
+<h3>عادات غذائية مفيدة</h3>
+<ul>
+<li>تناول وجبات متنوعة، ولا تعتمد على نوع واحد من الطعام.</li>
+<li>قلّل المشروبات المحلاة والملح والأطعمة شديدة التصنيع.</li>
+<li>تناول الطعام بهدوء وانتبه لإشارات الجوع والشبع.</li>
+<li>اهتم بسلامة الطعام ونظافة اليدين وحفظ الطعام بطريقة صحيحة.</li>
+<li>لا توجد وجبة واحدة «سحرية»؛ الأهم هو نمطك الغذائي على المدى الطويل.</li>
+</ul>
+</section>
+
+<section id="activity" class="tab panel hidden">
+<h2>🏃 ثانيًا: النشاط البدني</h2>
+<p class="sub">النشاط البدني هو أي حركة للجسم تستخدم العضلات وتستهلك طاقة، وليس شرطًا أن يكون داخل صالة رياضية.</p>
+<div class="grid">
+<div class="tile"><div class="emoji">🚶</div><h3>نشاط هوائي</h3><p>المشي السريع، ركوب الدراجة، السباحة والرقص. يدعم صحة القلب والرئتين.</p></div>
+<div class="tile"><div class="emoji">💪</div><h3>تقوية العضلات</h3><p>تمارين المقاومة أو وزن الجسم، مثل القرفصاء وتمارين الضغط المعدلة.</p></div>
+<div class="tile"><div class="emoji">🧘</div><h3>المرونة والتوازن</h3><p>تمارين التمدد واليوغا والتوازن تساعد على الحركة والتحكم بالجسم.</p></div>
+</div>
+<div class="callout blue">
+<h3>كم نحتاج من الحركة؟</h3>
+<p>للبالغين عمومًا: استهدف 150–300 دقيقة أسبوعيًا من النشاط الهوائي متوسط الشدة، أو 75–150 دقيقة من النشاط الشديد، مع تمارين تقوية العضلات يومين أو أكثر أسبوعيًا.</p>
+<p class="small">أي قدر من الحركة أفضل من عدم الحركة. ابدأ تدريجيًا، واختر نشاطًا يناسب قدرتك. توصيات الأطفال والمراهقين وكبار السن تختلف.</p>
+</div>
+<h3>أفكار سهلة لزيادة الحركة</h3>
+<ul>
+<li>امشِ لفترات قصيرة خلال اليوم، مثل 10 دقائق في كل مرة.</li>
+<li>استخدم السلم إذا كان ذلك آمنًا ومناسبًا لك.</li>
+<li>تحرك أو تمدد بعد فترات الجلوس الطويلة.</li>
+<li>اختر نشاطًا تستمتع به حتى يسهل الاستمرار عليه.</li>
+<li>ابدأ بهدوء وزد الوقت أو الشدة تدريجيًا، وتوقف إذا شعرت بألم أو دوخة أو ضيق نفس غير معتاد.</li>
+</ul>
+</section>
+
+<section id="lifestyle" class="tab panel hidden">
+<h2>🌙 ثالثًا: نمط الحياة الصحي</h2>
+<p class="sub">الصحة لا تعتمد على الطعام والرياضة فقط؛ بل تتأثر بالنوم، والراحة النفسية، والعلاقات الاجتماعية، والعادات اليومية.</p>
+<div class="grid">
+<div class="tile"><div class="emoji">😴</div><h3>النوم الجيد</h3><p>حافظ على مواعيد نوم منتظمة، وقلّل الشاشات والكافيين قرب موعد النوم. يحتاج معظم البالغين إلى 7–9 ساعات.</p></div>
+<div class="tile"><div class="emoji">🧠</div><h3>الصحة النفسية</h3><p>خصص وقتًا للراحة، والتنفس الهادئ، والهوايات، واطلب الدعم عند الحاجة.</p></div>
+<div class="tile"><div class="emoji">🚭</div><h3>تجنب التدخين</h3><p>ابتعد عن التدخين والتدخين السلبي، وتجنب تعاطي المواد الضارة.</p></div>
+<div class="tile"><div class="emoji">📱</div><h3>تقليل الجلوس</h3><p>خذ فواصل حركة منتظمة، خصوصًا أثناء الدراسة أو العمل أمام الشاشة.</p></div>
+<div class="tile"><div class="emoji">🤝</div><h3>العلاقات والدعم</h3><p>حافظ على التواصل الإيجابي مع الأسرة والأصدقاء وشارك في أنشطة تحبها.</p></div>
+<div class="tile"><div class="emoji">🩺</div><h3>الرعاية الوقائية</h3><p>تابع الفحوصات والتطعيمات المناسبة لعمرك وحالتك، واستشر المختص عند وجود مشكلة صحية.</p></div>
+</div>
+<div class="callout gold"><strong>قاعدة ذهبية:</strong> لا تحاول تغيير كل شيء في يوم واحد. اختر عادة صغيرة، وكررها حتى تصبح جزءًا من يومك.</div>
+</section>
+
+<section id="check" class="tab panel hidden">
+<h2>✅ قيّم عاداتك اليومية</h2>
+<p class="sub">ضع علامة أمام العادات التي تقوم بها غالبًا. هذا التقييم للتوعية الذاتية وليس اختبارًا طبيًا.</p>
+<div class="checks" id="habitList">
+<label class="check"><input type="checkbox"> أتناول خضروات وفواكه متنوعة.</label>
+<label class="check"><input type="checkbox"> أشرب الماء بانتظام خلال اليوم.</label>
+<label class="check"><input type="checkbox"> أتناول مصادر بروتين متنوعة.</label>
+<label class="check"><input type="checkbox"> أقلل المشروبات المحلاة والملح الزائد.</label>
+<label class="check"><input type="checkbox"> أمارس المشي أو نشاطًا بدنيًا.</label>
+<label class="check"><input type="checkbox"> أقلل فترات الجلوس الطويلة.</label>
+<label class="check"><input type="checkbox"> أحصل على نوم كافٍ ومنتظم.</label>
+<label class="check"><input type="checkbox"> أخصص وقتًا للراحة وتقليل التوتر.</label>
+</div>
+<div class="actions"><button class="btn primary" id="scoreBtn">اعرض تقييمي</button><button class="btn" id="resetCheck">إعادة الاختيار</button></div>
+<div id="scoreResult" class="result" aria-live="polite">اختَر العادات التي تنطبق عليك ثم اضغط «اعرض تقييمي».</div>
+</section>
+
+<section id="plan" class="tab panel hidden">
+<h2>📅 خطتي الأسبوعية للحركة</h2>
+<p class="sub">ضع علامة على الأيام التي تحركت فيها. يمكنك كتابة هدف بسيط يناسب أسبوعك.</p>
+<label for="goal">هدفي هذا الأسبوع</label>
+<input id="goal" type="text" placeholder="مثال: المشي 20 دقيقة بعد العصر">
+<div class="week" id="week">
+<div class="day">السبت<br><input type="checkbox" aria-label="السبت"></div>
+<div class="day">الأحد<br><input type="checkbox" aria-label="الأحد"></div>
+<div class="day">الإثنين<br><input type="checkbox" aria-label="الإثنين"></div>
+<div class="day">الثلاثاء<br><input type="checkbox" aria-label="الثلاثاء"></div>
+<div class="day">الأربعاء<br><input type="checkbox" aria-label="الأربعاء"></div>
+<div class="day">الخميس<br><input type="checkbox" aria-label="الخميس"></div>
+<div class="day">الجمعة<br><input type="checkbox" aria-label="الجمعة"></div>
+</div>
+<div id="weekResult" class="result" aria-live="polite">علّم الأيام التي أنجزت فيها نشاطًا بدنيًا.</div>
+<div class="actions"><button class="btn primary" id="weekBtn">احسب إنجازي</button><button class="btn" id="printBtn">طباعة / حفظ PDF</button></div>
+</section>
+
+<section class="panel">
+<h2>🌱 ابدأ اليوم بثلاث خطوات</h2>
+<ol>
+<li>أضف نوعًا من الخضروات أو الفاكهة إلى وجبتك.</li>
+<li>خصص وقتًا للمشي أو الحركة بما يناسب قدرتك.</li>
+<li>اختر موعدًا ثابتًا للنوم وحاول الالتزام به.</li>
+</ol>
+<p class="small">الاستمرارية أهم من المثالية؛ التغييرات الصغيرة المتكررة تصنع فرقًا مع الوقت.</p>
+</section>
+</main>
+<footer>صحتي في حياتي © دليل توعوي مبسط | اعتنِ بصحتك خطوة بخطوة 💚</footer>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{
+ tabs.forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab));
+}));
+document.getElementById('scoreBtn').addEventListener('click',()=>{
+ const all=[...document.querySelectorAll('#habitList input')], n=all.filter(x=>x.checked).length;
+ let msg=`قمت بتحديد ${n} من ${all.length} عادات. `;
+ if(n<=2) msg+='ابدأ بعادة واحدة سهلة، مثل شرب الماء بانتظام أو المشي لفترة قصيرة.';
+ else if(n<=5) msg+='لديك بعض العادات الجيدة. اختر عادة إضافية وداوم عليها تدريجيًا.';
+ else msg+='رائع! حافظ على عاداتك، وتذكر أن التوازن والاستمرارية أهم من الكمال.';
+ document.getElementById('scoreResult').textContent=msg;
+});
+document.getElementById('resetCheck').addEventListener('click',()=>{
+ document.querySelectorAll('#habitList input').forEach(x=>x.checked=false);
+ document.getElementById('scoreResult').textContent='اختَر العادات التي تنطبق عليك ثم اضغط «اعرض تقييمي».';
+});
+document.getElementById('weekBtn').addEventListener('click',()=>{
+ const n=[...document.querySelectorAll('#week input')].filter(x=>x.checked).length;
+ const goal=document.getElementById('goal').value.trim();
+ document.getElementById('weekResult').textContent=`أنجزت نشاطًا في ${n} من 7 أيام.${goal?' هدفك: '+goal+'.':''} استمر بما يناسب قدرتك، ويمكنك البناء تدريجيًا.`;
+});
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+</script>
+</body>
+</html>
